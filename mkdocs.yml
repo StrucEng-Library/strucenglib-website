@@ -8,6 +8,8 @@ repo_url: https://github.com/StrucEng-Library-kfmresearch/strucenglib-website
  
 extra_javascript:
   - assets/website/code.js
+  - assets/website/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 extra_css:
   - assets/website/style.css
 
@@ -78,6 +80,8 @@ markdown_extensions:
   - admonition
   - pymdownx.details
   - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
 
 # Website navigation:
 nav:
