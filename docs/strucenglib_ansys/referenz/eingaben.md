@@ -1,4 +1,142 @@
-# Eingaben
+# Eingaben (Referenz)
 
-!!! note "In Arbeit"
-    Diese Seite wird im Rahmen des StrucEngLib-Wikis erstellt.
+Diese Seite listet alle Eingabefelder des Bemessungsresultats **StrucEngLib
+Bemessung** vollständig auf: die globalen Eigenschaftsfelder sowie die Spalten der
+Arbeitstabelle (Worksheet) **Bereiche**. Die Captions sind wortwörtlich aus der
+Extension übernommen; sichtbar werden die Felder je nach gewähltem Analysetyp,
+Modell und Grenzzustand.
+
+!!! note "Einheiten in der Oberfläche"
+    Alle Felder werden in praxisüblichen SI-/Ingenieureinheiten eingegeben
+    (Längen in mm, Kräfte/Festigkeiten in N/mm², Winkel in Grad). Die interne
+    Umrechnung in das Rechenmodell (N/mm, Nmm/mm, rad) beschreibt die Seite
+    [Datenfluss & Einheiten](datenfluss.md).
+
+!!! tip "Bereichsweise Werte"
+    Jedes globale Geometrie-, Material- und Bewehrungsfeld kann über die
+    Worksheet-Tabelle **Bereiche** je Named Selection überschrieben werden
+    (siehe [Bereiche & Material](../anwendung/bereiche.md)).
+
+## Allgemein / Modellwahl
+
+| Feld | Caption (UI) | Typ | Default | Bedeutung / Optionen |
+|---|---|---|---|---|
+| `Geometry` | Geometrie (Scope) | Scoping | – | Geometrieauswahl (Bodies / Named Selections), auf die das Resultat wirkt. |
+| `Analysetyp` | Analysetyp | Auswahl | `Linear-elastisch` | `Linear-elastisch`, `NLFEM CMM-Usermat`. Die nachfolgenden Bemessungsfelder sind nur bei `Linear-elastisch` sichtbar. |
+| `Modell` | Fliessbedingung / Modell | Auswahl | `Einfaches Sandwichmodell` | `Einfaches Sandwichmodell`, `Erweitertes Sandwichmodell`, `Normalmomentenfliessbedingung`. |
+| `Grenzzustand` | Grenzzustand (global) | Auswahl | `Tragsicherheit (GZ Typ 2)` | `Tragsicherheit (GZ Typ 2)`, `Ermuedung (GZG Typ 4)`. Wird global pro Lauf gewählt (siehe [Grenzzustände](../anwendung/grenzzustaende.md)). |
+| `Querkraftverfahren` | Querkraftnachweis | Auswahl | `vereinfacht` | `vereinfacht`. |
+
+!!! note "Schreibweise des Grenzzustands"
+    Die Option lautet in der Oberfläche wortwörtlich `Ermuedung (GZG Typ 4)`. In
+    den übrigen Wiki-Seiten wird sie verkürzt als „Ermüdung / GZ Typ 4“
+    geschrieben.
+
+## Geometrie
+
+| Feld | Caption (UI) | Typ | Default | Einheit | Bedeutung |
+|---|---|---|---|---|---|
+| `h` | Plattendicke h [mm] | Float | `300.0` | mm | Plattendicke. |
+| `cu` | Deckung unten cu [mm] | Float | `30.0` | mm | Betondeckung unten (inf). |
+| `co` | Deckung oben co [mm] | Float | `30.0` | mm | Betondeckung oben (sup). |
+| `d1` | Stabdurchmesser Lage 1 (unten) [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 1 (unten, aussen). |
+| `d2` | Stabdurchmesser Lage 2 (unten) [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 2 (unten, innen). |
+| `d3` | Stabdurchmesser Lage 3 (oben) [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 3 (oben, innen). |
+| `d4` | Stabdurchmesser Lage 4 (oben) [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 4 (oben, aussen). |
+
+## Scharwinkel
+
+| Feld | Caption (UI) | Typ | Default | Einheit | Bedeutung |
+|---|---|---|---|---|---|
+| `alpha_inf` | Scharwinkel alpha unten [Grad] | Float | `0.0` | Grad | Scharwinkel α der 1. Bewehrungslage unten zur lokalen x-Achse. |
+| `phi_inf` | Scharzwischenwinkel phi unten [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel φ unten (Winkel zwischen Schar 1 und Schar 2). |
+| `alpha_sup` | Scharwinkel alpha oben [Grad] | Float | `0.0` | Grad | Scharwinkel α der 1. Bewehrungslage oben. |
+| `phi_sup` | Scharzwischenwinkel phi oben [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel φ oben. |
+
+!!! note "Bedeutung von α und φ"
+    `alpha` ist der **Scharwinkel der 1. Lage** (Richtung von Schar 1 gegenüber der
+    lokalen x-Achse), `phi` der **Scharzwischenwinkel** (Winkel zwischen Schar 1 und
+    Schar 2). Orthogonale Bewehrung entspricht `alpha = 0` und `phi = 90°` (Schar 1
+    parallel x, Schar 2 parallel y).
+
+## Beton
+
+| Feld | Caption (UI) | Typ | Default | Einheit | Bedeutung / Optionen |
+|---|---|---|---|---|---|
+| `BetonNorm` | Beton: Norm | Auswahl | `sia262` | – | `sia262`, `sia269`. |
+| `BetonSorte` | Beton: Sorte | Auswahl | `C30/37` | – | `C30/37`. |
+| `fcd` | fcd [N/mm2] (editierbar) | Float | `20.0` | N/mm² | Bemessungswert der Betondruckfestigkeit (editierbar). |
+| `fck` | fck [N/mm2] (editierbar) | Float | `30.0` | N/mm² | Charakteristische Betondruckfestigkeit (editierbar). |
+| `k_c` | k_c (fc_eff = k_c*fcd, nur einfaches Modell) | Float | `0.55` | – | Abminderungsbeiwert der effektiven Druckfeldfestigkeit. Nur das einfache Sandwichmodell verwendet `fc_eff = k_c · fcd`. |
+
+## Stahl
+
+| Feld | Caption (UI) | Typ | Default | Einheit | Bedeutung / Optionen |
+|---|---|---|---|---|---|
+| `StahlNorm` | Stahl: Norm | Auswahl | `sia262` | – | `sia262`, `sia269`. |
+| `StahlSorte` | Stahl: Sorte | Auswahl | `B500B` | – | `B500B`. |
+| `fsd` | fsd [N/mm2] (editierbar) | Float | `435.0` | N/mm² | Bemessungswert der Stahlfliessgrenze (editierbar). |
+
+## Optionen
+
+| Feld | Caption (UI) | Typ | Default | Bedeutung / Optionen |
+|---|---|---|---|---|
+| `Mindestbewehrung` | Mindestbewehrung (erw. Modell) | Auswahl | `Nein` | `Nein`, `Ja`. Wirkt nur im erweiterten Sandwichmodell. |
+| `AusgabeGroesse` | Ausgabe: Groesse | Auswahl | `a_sx_inf` | `a_sx_inf`, `a_sy_inf`, `a_sx_sup`, `a_sy_sup`, `a_sz`, `status`. Bestimmt die im Konturplot dargestellte Grösse (Tragsicherheit). |
+| `AusgabeEinheit` | Ausgabe: Einheit | Auswahl | `cm2_m` | `cm2_m`, `mm2_m`, `mm2_mm` (siehe [Datenfluss & Einheiten](datenfluss.md)). |
+
+## Ermüdung (GZ Typ 4)
+
+Diese Felder sind nur sichtbar, wenn der Grenzzustand `Ermuedung (GZG Typ 4)`
+gewählt ist.
+
+| Feld | Caption (UI) | Typ | Default | Einheit | Bedeutung / Optionen |
+|---|---|---|---|---|---|
+| `ErmuedungTyp` | Ermuedungsmodell (Typ 4) | Auswahl | `Einfaches Sandwichmodell` | – | `Einfaches Sandwichmodell`, `Normalmomentenfliessbedingung`. |
+| `ErmuedungModus` | Modus (Typ 4) | Auswahl | `Nachweis` | – | `Nachweis`, `Bemessung`. |
+| `Delta_sigma_adm` | zul. Schwingbreite Delta-sigma_s,adm [N/mm2] | Float | `0.0` | N/mm² | Zulässige Spannungsschwingbreite. Nur im Modus `Bemessung` sichtbar. |
+| `Lastfall_Ober` | Result-Set Oberlast (Typ 4) | Integer | `1` | – | Result-Set des Oberlastzustands. |
+| `Lastfall_Unter` | Result-Set Unterlast (Typ 4) | Integer | `2` | – | Result-Set des Unterlastzustands. |
+| `AusgabeGroesseGZG` | Ausgabe (Typ 4) | Auswahl | `delta_sigma_max` | – | `delta_sigma_max`, `delta_sigma_sx`, `delta_sigma_sy`, `a_sx_erf`, `a_sy_erf`. |
+
+## Bereichs-Tabelle (Worksheet *Bereiche*)
+
+Worksheet **Bereiche (Material/Geometrie/Bewehrung je Named Selection)**, eine
+Zeile je Region. Die Werte überschreiben die entsprechenden globalen Felder für
+alle Elemente der zugeordneten Named Selection (siehe
+[Bereiche & Material](../anwendung/bereiche.md)).
+
+| Spalte | Caption (UI) | Typ | Default | Einheit | Bedeutung |
+|---|---|---|---|---|---|
+| `ns_bereich` | Named Selection | Auswahl | – | – | Named Selection, für die die Zeile gilt. |
+| `t_beton_sorte` | Betonsorte | Auswahl | `C30/37` | – | Betonsorte der Region. |
+| `t_stahl_sorte` | Stahlsorte | Auswahl | `B500B` | – | Stahlsorte der Region. |
+| `t_fcd` | fcd [N/mm2] | Float | `20.0` | N/mm² | Bemessungswert Betondruckfestigkeit. |
+| `t_fck` | fck [N/mm2] | Float | `30.0` | N/mm² | Charakteristische Betondruckfestigkeit. |
+| `t_fsd` | fsd [N/mm2] | Float | `435.0` | N/mm² | Bemessungswert Stahlfliessgrenze. |
+| `t_h` | h [mm] | Float | `300.0` | mm | Plattendicke. |
+| `t_cu` | cu [mm] | Float | `30.0` | mm | Deckung unten. |
+| `t_co` | co [mm] | Float | `30.0` | mm | Deckung oben. |
+| `t_d1` | d1 [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 1. |
+| `t_d2` | d2 [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 2. |
+| `t_d3` | d3 [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 3. |
+| `t_d4` | d4 [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 4. |
+| `t_alpha_inf` | alpha unten [Grad] | Float | `0.0` | Grad | Scharwinkel α unten. |
+| `t_phi_inf` | phi unten [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel φ unten. |
+| `t_alpha_sup` | alpha oben [Grad] | Float | `0.0` | Grad | Scharwinkel α oben. |
+| `t_phi_sup` | phi oben [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel φ oben. |
+| `t_k_c` | k_c | Float | `0.55` | – | Abminderungsbeiwert (einfaches Modell). |
+| `t_As_x` | a_sx Ist [mm2/mm] (Typ 4) | Float | `0.0` | mm²/mm | Ist-Bewehrung in x-Richtung. Nur für den Ermüdungsnachweis (GZ Typ 4). |
+| `t_As_y` | a_sy Ist [mm2/mm] (Typ 4) | Float | `0.0` | mm²/mm | Ist-Bewehrung in y-Richtung. Nur für den Ermüdungsnachweis (GZ Typ 4). |
+
+!!! note "Tabellenwerte haben Vorrang"
+    Die Spaltenwerte der Bereiche-Tabelle überschreiben die globalen
+    Eigenschaftsfelder pro Region. Bleibt die Tabelle leer, wird mit der globalen
+    Einzelkonfiguration bemessen. Die Zuordnungs- und Prioritätsregeln stehen auf
+    der Seite [Bereiche & Material](../anwendung/bereiche.md).
+
+## Weiter
+
+- [Ausgaben (Referenz)](ausgaben.md)
+- [Datenfluss & Einheiten](datenfluss.md)
+- [Bereiche & Material je Named Selection](../anwendung/bereiche.md)
