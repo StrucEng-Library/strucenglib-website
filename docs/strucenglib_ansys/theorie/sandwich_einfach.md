@@ -123,7 +123,7 @@ kleiner) oder die Beanspruchung liegt ausserhalb des einfachen Modells.
 Die **effektive Betondruckfestigkeit** \( f_c \) [N/mm²] folgt in der Anwendung
 aus dem Norm-Bemessungswert \( f_c = k_c \cdot f_{cd} \) (Abminderungsbeiwert
 \( k_c \), Default 0,55). Für Traglastvergleiche dient der Bruchwert
-\( f_c = 1{,}6\,f_{cc}^{2/3} \le 0{,}6\,f_{cc} \).
+\( f_c = 1{,}6\,f_{ck}^{2/3} \le 0{,}6\,f_{ck} \).
 
 ### Querkraft: Gültigkeitsgrenze {#querkraft-gultigkeitsgrenze}
 
@@ -132,11 +132,12 @@ nominelle Schubspannung im Kern zu \( \tau_0 = v_0 / d_v \) [N/mm²]. Auf
 Querkraftbewehrung darf in der Regel verzichtet werden (Kern ungerissen,
 Deckelkräfte unbeeinflusst), solange **beide** Bedingungen erfüllt sind:
 
-$$ \tau_0 < \frac{\sqrt{f_{cc}}}{6}\ \,[\text{N/mm}^2] \qquad\text{und}\qquad h < 400\ \text{mm} $$
+$$ \tau_0 < \frac{\sqrt{f_{ck}}}{6}\ \,[\text{N/mm}^2] \qquad\text{und}\qquad h < 400\ \text{mm} $$
 
-- \( f_{cc} \) — Zylinderdruckfestigkeit des Betons [N/mm²]
+- \( f_{ck} \) — charakteristische Betondruckfestigkeit (Zylinderdruckfestigkeit)
+  des Betons [N/mm²]
 
-Ist mindestens eine Bedingung verletzt (\( \tau_0 \ge \sqrt{f_{cc}}/6 \) oder
+Ist mindestens eine Bedingung verletzt (\( \tau_0 \ge \sqrt{f_{ck}}/6 \) oder
 \( h \ge 400 \) mm), reisst der Kern: dann sind Schubbewehrung und
 Zusatz-Deckelkräfte erforderlich, und das einfache Modell allein genügt nicht.
 Dieser Fall wird über das [erweiterte Sandwichmodell](sandwich_erweitert.md) und

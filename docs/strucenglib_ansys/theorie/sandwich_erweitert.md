@@ -176,10 +176,13 @@ wächst, bis der Nachweis erfüllt ist oder \( t_j > h/2 - 10\,\text{mm}\)
 erreicht wird.
 
 !!! note "Querkraft / Schubbewehrung"
-    Der Querkraftnachweis des Kerns (Verfahren `vereinfacht` bzw. `sia262`)
-    bestimmt, ob der Kern reisst, und liefert die vertikale Schubbewehrung
-    \( \rho_z \) und \( a_{sz} = \rho_z \cdot 10^6 \) [mm²/m²]. Die Formeln und die
-    Grenzwerte sind auf der Seite [Querkraftnachweis](querkraft.md) ausgeführt.
+    Der Querkraftnachweis des Kerns bestimmt, ob der Kern reisst, und liefert die
+    vertikale Schubbewehrung \( \rho_z \) und \( a_{sz} = \rho_z \cdot 10^6 \)
+    [mm²/m²]. In der Oberfläche steht derzeit das Verfahren `vereinfacht` zur
+    Auswahl; das SIA-262-Verfahren (`sia262`) ist in der Bibliothek implementiert,
+    aber noch nicht über die Oberfläche wählbar. Die Formeln und die Grenzwerte
+    beider Verfahren sind auf der Seite [Querkraftnachweis](querkraft.md)
+    ausgeführt.
 
 ## Fallunterscheidungen
 

@@ -33,6 +33,14 @@ der Nachweis des geneigten Kern-Druckfelds (\( \eta_{kern} \)) geführt.
   Kontrollgrösse berechnet — auch wenn der Kern als ungerissen eingestuft wird;
   in diesem Fall ist er nur informativ.
 
+!!! note "Verfügbarkeit der Verfahren in der Oberfläche"
+    In der ANSYS-Oberfläche steht im Feld **Querkraftnachweis**
+    (`Querkraftverfahren`) derzeit ausschliesslich das Verfahren **`vereinfacht`**
+    zur Auswahl. Das SIA-262-basierte Verfahren (`sia262`) ist in der Bibliothek
+    bereits implementiert und liefert dieselbe Ergebnis-Signatur; es ist als
+    künftig wählbare Option vorgesehen, kann aber aktuell **nicht** über die
+    Oberfläche ausgewählt werden. Die folgende Theorie beschreibt beide Verfahren.
+
 !!! note "Notation"
     \(x, y\) liegen in der Plattenmittelebene; **inf** = unten, **sup** = oben.
     Einheiten: \(v\) [N/mm], \(f, \tau\) [N/mm²], \(a_{sz}\) [mm²/m²],
