@@ -32,11 +32,10 @@ Kern-Druckfelds (\( \eta_{kern} \)) geführt.
   (eigenes SIA-Kapitel).
 
 !!! note "Verfügbarkeit der Verfahren in der Oberfläche"
-    In der ANSYS-Oberfläche steht im Feld **Querkraftnachweis** (`Querkraftverfahren`)
-    derzeit ausschliesslich `vereinfacht` zur Auswahl. Das normkonforme Verfahren
-    `sia262` (Kap. 5.3) ist in der Bibliothek implementiert und als künftig wählbare
-    Option vorgesehen, aktuell aber **nicht** über die Oberfläche wählbar (siehe
-    Abschnitt *Umsetzungsstand*).
+    Das Querkraftverfahren ist **modell-gebunden**, nicht frei wählbar: Die
+    Normalmomentenfliessbedingung führt auf das normkonforme Verfahren `sia262`
+    (Kap. 5.3), das Sandwichmodell auf `vereinfacht` (Kern-Riss-Check). Ein Mischen
+    der Verfahren ist nicht vorgesehen (siehe Abschnitt *Umsetzungsstand*).
 
 !!! note "Notation"
     \(x, y\) liegen in der Plattenmittelebene; **u** = unten, **o** = oben; Index `d`
@@ -189,16 +188,18 @@ $$ \rho_z = \frac{v_0}{f_{yd}\,d_v\,\cot\theta_v}, \qquad a_{sz} = \rho_z\cdot 1
 | Druckfeldbruch | \( \eta_{kern} > 1 \) | `flag_kernbruch = True`; Druckfeld überlastet |
 
 !!! note "Umsetzungsstand (Norm-Treue)"
-    Die aktuelle Bibliotheks-Umsetzung von `sia262` weicht von Gl. 5.7–5.14 ab; die
-    Doku führt bewusst die Norm-Form (doc-leads-code). Stand:
-    (B1) Der Richtungsfaktor wird heute als `ε_v·Gsi` geführt — mathematisch äquivalent
-    zu Gl. 5.9 (`Gsi = ζ`); die Doku zeigt das explizite \( \zeta \).
-    (B2) `ε_v` nutzt heute nur Fall (b) \( 1{,}5\,f_{yd}/E_s \); die Fälle (a)/(c) sind
-    nachzuziehen.
-    Hebelarm: der Build rechnet teils mit \( z = 0{,}9\,d \) statt \( d_v \).
-    (B4) `sia262` ist noch nicht in der Oberfläche wählbar.
-    (B5) \( \theta_v \) ist heute fest 30° und soll frei wählbar werden.
-    Details: Spec `2026-06-15-querkraft-sia262-design.md` §6; Backlog **T1b**.
+    Die Bibliotheks-Umsetzung von `sia262` folgt Gl. 5.7–5.14; die Doku führt die
+    Norm-Form. Stand:
+    (B1) **umgesetzt** — die ζ-Richtungsabminderung ist explizit in \( k_d \) geführt
+    (kernel-intern \( \varphi_0 = \operatorname{atan2}(v_y, v_x) \)).
+    (B2) **umgesetzt** — der \( \varepsilon_v \)-Fall (a)
+    \( (f_{yd}/E_s)\cdot m_{nd}/m_{nRd} \) ist im Kernel realisiert und wird im
+    Normalmomenten-Pfad mit \( m_{nRd} \) aus den Biegewiderständen gespeist;
+    Fallback (b) \( 1{,}5\,f_{yd}/E_s \) (ohne \( m_{nRd} \)).
+    (B4) Das Verfahren ist **modell-gebunden**: Normalmomentenfliessbedingung
+    → `sia262`, Sandwichmodell → `vereinfacht` (Kern-Riss-Check); kein Mischen.
+    (B5) **umgesetzt** — \( \theta_v \) ist UI-Property (Default 45°).
+    Details: Spec `2026-06-15-querkraft-code-nachzug-design.md`; Backlog **T1b**.
 
 ## Bezug zur Anwendung
 
