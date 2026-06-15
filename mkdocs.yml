@@ -113,6 +113,7 @@ nav:
           - Grenzzustände: strucenglib_ansys/anwendung/grenzzustaende.md
           - 'Resultate & Plots': strucenglib_ansys/anwendung/resultate.md
       - Referenz:
+          - Bezeichnungen: strucenglib_ansys/referenz/bezeichnungen.md
           - Eingaben: strucenglib_ansys/referenz/eingaben.md
           - Ausgaben: strucenglib_ansys/referenz/ausgaben.md
           - Datenfluss: strucenglib_ansys/referenz/datenfluss.md
