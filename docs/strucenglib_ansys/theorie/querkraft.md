@@ -21,8 +21,10 @@ Kern-Druckfelds (\( \eta_{kern} \)) geführt.
 - Nachweisschnitt im Abstand \( d_v/2 \) vom Auflagerrand bzw. von der Einleitstelle
   einer Einzellast; zusätzlich an Bewehrungsabstufungen.
 - Die Druckfeldneigung muss im offenen Intervall \( 0 < \theta_v < \pi/2 \) liegen
-  (sonst Eingabefehler); für die Querkraftbewehrung gilt \( 30^\circ \le \theta_{c3}
-  \le 45^\circ \).
+  (sonst Eingabefehler); normativ gilt für die Querkraftbewehrung
+  \( 30^\circ \le \theta_{c3} \le 45^\circ \) — im Tool existiert dieser separate
+  \( \theta_{c3} \) jedoch nicht (\( \theta_{c3} = \theta_v \), siehe
+  *Umsetzungsstand*).
 - Mechanisches Versagen setzt Flags (`flag_kernbruch`), bricht aber nicht ab;
   unsinnige oder unvollständige Eingaben werfen einen Fehler.
 - Ebenes Stahlbeton-Flächentragwerk konstanter Dicke; kleine Verformungen; monotone,
@@ -61,6 +63,11 @@ $$ v_{Rd}(\varphi_{0d}) = k_d(\varphi_{0d})\,\tau_{cd}\,d_v \ge v_{0d}. $$
 - \( d_v \) — wirksame statische Höhe für die Querkraft [mm]; von der gestützten
   Fläche bis zur mittleren Höhe der beiden Zugbewehrungslagen, \( d_v \le (d_{sx}+d_{sy})/2 \)
 
+!!! note "Hebelarm im Tool"
+    Sollform ist \( d_v \). Das Tool (`sia262`) setzt stattdessen
+    \( z = 0{,}9\,d \) mit \( d = \min(h - d'_o,\ h - d'_u) \) — für \( v_{Rd} \),
+    \( \rho_z \) und \( \eta_{kern} \). (i8/i9/i13)
+
 ## Hauptquerkraft
 
 $$ v_{0d} = \sqrt{v_{xd}^2 + v_{yd}^2}, \qquad \varphi_{0d} = \arctan\!\frac{v_{yd}}{v_{xd}}. $$
@@ -84,6 +91,12 @@ $$ \zeta = \frac{1}{\sin^4\varphi_{0d} + \cos^4\varphi_{0d}} \qquad (\text{SIA 2
   Hauptbewehrungsrichtungen stark von der Hauptquerkraftrichtung abweichen.
 
 ### Bezugsdehnung \( \varepsilon_v \) (drei Fälle)
+
+!!! note "ε_v-Fälle im Tool"
+    Das Tool nutzt Fall (a)/(b). Fall (a) \( m_{nd}/m_{nRd} \) greift nur bei
+    **orthogonaler** Bewehrung; bei schiefer Bewehrung fällt es auf Fall (b)
+    \( 1{,}5\,f_{yd}/E_s \) zurück. Fall (c) (Normalkraft, \( m_{Dd} \)) ist
+    **nicht umgesetzt**. (i1/i14)
 
 **(a) Endauflager** (Gl. 5.10; SIA 262 Formel 38):
 
@@ -115,6 +128,13 @@ SIA 260 zu berücksichtigen. \( E_s \) = E-Modul Betonstahl.
 
 ## Verfahren `sia262` — mit Querkraftbewehrung (Gl. 5.13/5.14)
 
+!!! warning "Sollform — Tool weicht ab"
+    Die folgenden Gl. 5.13/5.14 sind die Norm-Sollform. Das Tool führt **keinen**
+    separaten \( v_{Rd,s} \)-Nachweis und kennt **keinen** eigenen \( \theta_{c3} \)
+    (es gilt \( \theta_{c3} = \theta_v \)); der Druckfeldnachweis läuft nur über
+    \( \eta_{kern} \) (siehe unten). \( \rho_{z,min} \) ist **nicht umgesetzt**.
+    Der Hebelarm ist \( z = 0{,}9\,d \), nicht \( d_v \). (i10/i11/i12/i13)
+
 Reicht \( v_{Rd} \) nicht aus (\( v_{Rd} < v_{0d} \)), wird Querkraftbewehrung bemessen:
 
 $$ \rho_z = \frac{v_{0d}\,\tan\theta_{c3}}{d_v\,f_{yd}} \ge \rho_{z,min}, \qquad \rho_{z,min} \ge 0{,}001\,\sqrt{\frac{f_{ck}}{30}}\,\frac{500}{f_{yk}}, $$
@@ -137,6 +157,12 @@ Querkraftwiderstand des Druckfelds je mm Breite beträgt
 $$ v_{Rd,kern} = d_v\,k_{c,kern}\,f_{cd}\,\sin\theta_v\,\cos\theta_v, \qquad \eta_{kern} = \frac{v_{0d}}{v_{Rd,kern}}. $$
 
 - \( k_{c,kern} \) — Abminderungsbeiwert des Kern-Druckfelds [–] (Default 0,55)
+
+!!! note "Kern-Druckfeld im Tool"
+    Das Tool führt **diesen** Nachweis als alleinigen Druckfeld-Check — mit
+    \( z = 0{,}9\,d \) statt \( d_v \) und mit demselben \( \theta_v \) (kein
+    \( \theta_{c3} \)): \( \eta_{kern} = v_0/(z\,k_{c,kern}\,f_{cd}\,\sin\theta_v\,\cos\theta_v) \).
+    Gl. 5.14 (\( v_{Rd,c} \) mit separatem \( \theta_{c3} \)) wird **nicht** geführt. (i11/i12/i13)
 
 Ist \( \eta_{kern} > 1 \), wird `flag_kernbruch` gesetzt: das Druckfeld ist überlastet,
 eine reine Erhöhung der Schubbewehrung genügt nicht. Die aus dem geneigten Kern-Druckfeld
@@ -187,18 +213,33 @@ $$ \rho_z = \frac{v_0}{f_{yd}\,d_v\,\cot\theta_v}, \qquad a_{sz} = \rho_z\cdot 1
 | Kern gerissen | Widerstand/Grenze überschritten | \( \rho_z, a_{sz} \) bemessen; `shearcrack = True` |
 | Druckfeldbruch | \( \eta_{kern} > 1 \) | `flag_kernbruch = True`; Druckfeld überlastet |
 
-!!! note "Umsetzungsstand (Norm-Treue)"
-    Die Bibliotheks-Umsetzung von `sia262` folgt Gl. 5.7–5.14; die Doku führt die
-    Norm-Form. Stand:
-    (B1) **umgesetzt** — die ζ-Richtungsabminderung ist explizit in \( k_d \) geführt
-    (kernel-intern \( \varphi_0 = \operatorname{atan2}(v_y, v_x) \)).
-    (B2) **umgesetzt** — der \( \varepsilon_v \)-Fall (a)
-    \( (f_{yd}/E_s)\cdot m_{nd}/m_{nRd} \) ist im Kernel realisiert und wird im
-    Normalmomenten-Pfad mit \( m_{nRd} \) aus den Biegewiderständen gespeist;
-    Fallback (b) \( 1{,}5\,f_{yd}/E_s \) (ohne \( m_{nRd} \)).
-    (B4) Das Verfahren ist **modell-gebunden**: Normalmomentenfliessbedingung
-    → `sia262`, Sandwichmodell → `vereinfacht` (Kern-Riss-Check); kein Mischen.
-    (B5) **umgesetzt** — \( \theta_v \) ist UI-Property (Default 45°).
+!!! warning "Umsetzungsstand (Norm-Treue) — Code rechnet reduziert"
+    Die oben geführten Gl. 5.7–5.14 sind die **Norm-Sollform**. Das Tool (`sia262`)
+    implementiert davon eine **reduzierte** Variante; die folgenden Punkte weichen
+    bewusst ab und sind beim Lesen der Formeln zu beachten:
+
+    - **Hebelarm:** Das Tool rechnet durchgängig mit \( z = 0{,}9\,d \) und
+      \( d = \min(h - d'_o,\ h - d'_u) \) — **nicht** mit \( d_v \). Das betrifft
+      \( v_{Rd} \), die Schubbewehrung (\( \rho_z \)) **und** den
+      Kern-Druckfeldnachweis \( \eta_{kern} \). (i8/i9/i13)
+    - **Kern-Druckfeld statt Gl. 5.14:** Der Druckfeldnachweis läuft im Tool über
+      \( \eta_{kern} = v_0/(z\,k_{c,kern}\,f_{cd}\,\sin\theta_v\,\cos\theta_v) \) mit
+      **einem** Winkel \( \theta_v \). Ein separater \( \theta_{c3} \) (30–45°)
+      existiert im Tool **nicht** (\( \theta_{c3} = \theta_v \)); \( v_{Rd,s} \)
+      (Gl. 5.13/5.14) wird **nicht** als eigener Nachweis geführt. (i11/i12)
+    - **Mindestquerkraftbewehrung \( \rho_{z,min} \):** **nicht umgesetzt**
+      (vgl. Befund A-006). (i10)
+    - **\( \varepsilon_v \)-Fall (c)** (Normalkraft, \( m_{Dd} \)): **nicht umgesetzt**;
+      das Tool nutzt nur Fall (a)/(b). (i14)
+    - **\( m_{nRd} \) (Fall a):** nur für **orthogonale** Bewehrung; bei schiefer
+      Bewehrung fällt das Tool auf Fall (b) (\( 1{,}5\,f_{yd}/E_s \)) zurück. (i1)
+
+    Umgesetzt sind: ζ-Richtungsabminderung in \( k_d \)
+    (\( \varphi_0 = \operatorname{atan2}(v_y, v_x) \)); \( \varepsilon_v \)-Fall (a)
+    im Normalmomenten-Pfad mit Fallback (b); \( \theta_v \) als UI-Property
+    (Default 45°). Das Verfahren ist **modell-gebunden**:
+    Normalmomentenfliessbedingung → `sia262`, Sandwichmodell → `vereinfacht`
+    (Kern-Riss-Check); kein Mischen.
     Details: Spec `2026-06-15-querkraft-code-nachzug-design.md`; Backlog **T1b**.
 
 ## Bezug zur Anwendung

@@ -29,8 +29,8 @@ verfügbar sind, hängt vom gewählten **Modell** und **Grenzzustand** ab.
 | `a_syo` | Erforderliche Bewehrung oben in y-Richtung (Schar 2). | mm²/mm | Alle Modelle (GZ Typ 2). |
 | `a_sxu` / `a_snu` | Schar-1- bzw. Schar-2-Bewehrung unten (kanonische Namen bei schiefer Bewehrung; orthogonal = `a_sxu` / `a_syu`). | mm²/mm | Alle Modelle. |
 | `a_sxo` / `a_sno` | Schar-1- bzw. Schar-2-Bewehrung oben (orthogonal = `a_sxo` / `a_syo`). | mm²/mm | Alle Modelle. |
-| `a_sz` | Querkraft-/Schubbewehrung (vertikal). | mm²/m² | Nur erweitertes Sandwichmodell (aus dem Querkraftnachweis). |
-| `rho_z` | Geometrischer Schubbewehrungsgehalt (`a_sz = rho_z · 10⁶`). | – | Nur erweitertes Sandwichmodell. |
+| `a_sz` | Querkraft-/Schubbewehrung (vertikal). | mm²/m² | Erweitertes Sandwichmodell (Verfahren `vereinfacht`) und Normalmomentenfliessbedingung (`sia262`-Querkraftpfad). |
+| `rho_z` | Geometrischer Schubbewehrungsgehalt (`a_sz = rho_z · 10⁶`). | – | Erweitertes Sandwichmodell und Normalmomentenfliessbedingung (`sia262`-Querkraftpfad). |
 
 !!! note "Bewehrungsschlüssel"
     Die Bibliothek liefert sowohl die kanonischen Schar-Namen `a_sxu`/`a_sxo`
@@ -50,8 +50,8 @@ verfügbar sind, hängt vom gewählten **Modell** und **Grenzzustand** ab.
 | `flag_querkraft` | Gültigkeitsgrenze Querkraft des einfachen Modells verletzt (τ₀ ≥ √f_ck/6 oder h ≥ 400 mm) – Modellwechsel/Schubbewehrung nötig. | bool | Nur einfaches Sandwichmodell. |
 | `flag_schubbewehrung` | Kern gerissen – Schubbewehrung wird bemessen, Zusatz-Deckelkräfte aktiv. | bool | Nur erweitertes Sandwichmodell. |
 | `flag_kernbruch` | Geneigtes Druckfeld im Kern überlastet (`eta_kern > 1`). | bool | Nur erweitertes Sandwichmodell. |
-| `eta_v` | Querkraftausnutzung der Grenze ohne Schubbewehrung. | – | Erweitertes Sandwichmodell. |
-| `eta_kern` | Ausnutzung des geneigten Druckfelds im Kern. | – | Erweitertes Sandwichmodell. |
+| `eta_v` | Querkraftausnutzung der Grenze ohne Schubbewehrung. | – | Erweitertes Sandwichmodell und Normalmomentenfliessbedingung (`sia262`-Querkraftpfad). |
+| `eta_kern` | Ausnutzung des geneigten Druckfelds im Kern. | – | Erweitertes Sandwichmodell und Normalmomentenfliessbedingung (`sia262`-Querkraftpfad). |
 | `eta_c_u` / `eta_c_o` | Betonausnutzung im unteren / oberen Deckel. | – | Erweitertes Sandwichmodell. |
 | `eta_total` | `max(eta_v, eta_c_u, eta_c_o)`. | – | Erweitertes Sandwichmodell. |
 | `n_c3_u` / `n_c3_o` | Betonhauptdruckkraft je Deckel (negativ = Druck). | N/mm | Einfaches Sandwichmodell. |

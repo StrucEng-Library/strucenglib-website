@@ -179,11 +179,12 @@ erreicht wird.
 !!! note "Querkraft / Schubbewehrung"
     Der Querkraftnachweis des Kerns bestimmt, ob der Kern reisst, und liefert die
     vertikale Schubbewehrung \( \rho_z \) und \( a_{sz} = \rho_z \cdot 10^6 \)
-    [mm²/m²]. In der Oberfläche steht derzeit das Verfahren `vereinfacht` zur
-    Auswahl; das SIA-262-Verfahren (`sia262`) ist in der Bibliothek implementiert,
-    aber noch nicht über die Oberfläche wählbar. Die Formeln und die Grenzwerte
-    beider Verfahren sind auf der Seite [Querkraftnachweis](querkraft.md)
-    ausgeführt.
+    [mm²/m²]. Das Verfahren ist **modell-gebunden**, nicht frei wählbar: Das
+    erweiterte Sandwichmodell nutzt `vereinfacht` (Kern-Riss-Check), die
+    Normalmomentenfliessbedingung nutzt `sia262`; ein Mischen ist nicht vorgesehen.
+    Die Formeln und Grenzwerte beider Verfahren — sowie der reduzierte
+    Umsetzungsstand von `sia262` — sind auf der Seite
+    [Querkraftnachweis](querkraft.md) ausgeführt.
 
 ## Fallunterscheidungen
 

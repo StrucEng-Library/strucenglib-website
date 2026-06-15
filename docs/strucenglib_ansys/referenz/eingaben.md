@@ -27,6 +27,12 @@ Modell und Grenzzustand.
 | `Grenzzustand` | Grenzzustand (global) | Auswahl | `Tragsicherheit (GZ Typ 2)` | `Tragsicherheit (GZ Typ 2)`, `Ermuedung (GZG Typ 4)`. Wird global pro Lauf gewählt (siehe [Grenzzustände](../anwendung/grenzzustaende.md)). |
 | `Querkraftverfahren` | Querkraftnachweis | Auswahl | `vereinfacht` | `vereinfacht`. Theorie: [Querkraftnachweis](../theorie/querkraft.md). |
 
+!!! note "Querkraftverfahren ist modell-gebunden"
+    Das tatsächlich gerechnete Verfahren hängt vom gewählten **Modell** ab und ist
+    nicht frei kombinierbar: Normalmomentenfliessbedingung → `sia262`,
+    Sandwichmodell → `vereinfacht`. Die Feldauswahl steuert das Verfahren also nicht
+    unabhängig vom Modell (siehe [Querkraftnachweis](../theorie/querkraft.md)).
+
 !!! note "Schreibweise des Grenzzustands"
     Die Option lautet in der Oberfläche wortwörtlich `Ermuedung (GZG Typ 4)`. In
     den übrigen Wiki-Seiten wird sie verkürzt als „Ermüdung / GZ Typ 4“
