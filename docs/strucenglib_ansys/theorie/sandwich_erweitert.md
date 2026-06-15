@@ -18,7 +18,7 @@ einfachen Modells liegen.
   der Traglast): Bemessung auf Grundlage zweier einachsiger Betondruckfelder
   konstanter Richtung am unteren und oberen Elementrand.
 - Bewehrung vorerst orthogonal (zwei Lagen je Deckel in x- und y-Richtung);
-  schiefe Bewehrung über die Scharwinkel \( \alpha \) und \( \varphi \) abgedeckt.
+  schiefe Bewehrung über die Scharwinkel \( \alpha \) und \( \psi \) abgedeckt.
 - Bemessung so, dass die Bewehrung auf Zug fliesst, **bevor** der Beton die
   effektive Druckfestigkeit \( f_c \) erreicht (Fliessregime 1).
 - Näherung: die resultierenden Membrankräfte der Betondruckfelder und der
@@ -96,7 +96,7 @@ bemessen.
 
 Die Deckelkräfte werden zunächst um den Scharwinkel \( \alpha \) gedreht
 (\( x' = \) Richtung Schar 1) und dann in die schiefen Komponenten transformiert
-(\( \psi = \varphi \)):
+(\( \psi \)):
 
 $$
 \begin{aligned}
@@ -119,10 +119,10 @@ $$
 - \( \xi, \eta \) — Richtungen von Schar 1 bzw. Schar 2
 - \( \rho_1, \rho_2 \) — geometrischer Bewehrungsgehalt der Scharen [-]; die
   absolute Bewehrung folgt aus \( a_{s} = \rho \cdot t_j \) [mm²/mm]
-- \( \psi = \varphi \) — Scharzwischenwinkel [rad]; \( k \) — Drillkoeffizient,
+- \( \psi \) — Scharzwischenwinkel [rad]; \( k \) — Drillkoeffizient,
   üblich \( k = 1 \)
 
-Für \( \alpha = 0,\ \varphi = 90^\circ \) gehen diese Gleichungen exakt in die
+Für \( \alpha = 0,\ \psi = 90^\circ \) gehen diese Gleichungen exakt in die
 orthogonale Form des [einfachen Modells](sandwich_einfach.md) über
 (\( \sigma_\xi = \sigma_x',\ \sigma_\eta = \sigma_y',\ \tau_{\xi\eta} = \tau_{x'y'} \)).
 

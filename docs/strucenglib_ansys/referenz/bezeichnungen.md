@@ -29,11 +29,12 @@ Grössen, die die Norm nicht vollständig führt.
 - **Einheiten** sind nicht Teil des Symbols. Norm-Einheit der Bewehrung
   \(a_s\) = mm²/mm; Anzeige im Werkzeug wählbar (z. B. cm²/m). Kräfte z. B.
   \(v_0\) [kN/m], Momente \(m_x\) [kNm/m].
-- **Winkel (nicht verwechseln):** \(\psi\) = Bewehrungswinkel (Seelhofer);
-  \(\theta\) = Neigung der Beton-Hauptdruckspannung \(\sigma_{c3}\);
-  \(\vartheta\) = Winkel Hauptbewehrung ↔ Hauptrichtung Querkraft (SIA);
-  \(\alpha\) = Druckfeldneigung; \(\varphi\) = Scharzwischenwinkel
-  (\(\psi = \varphi\)).
+- **Winkel (nicht verwechseln):** \(\psi\) = Bewehrungswinkel =
+  Scharzwischenwinkel (schief), durchgängig \(\psi\); \(\varphi\) wird hierfür
+  **nicht** verwendet (SIA 262: \(\varphi\) = Kriechzahl). Ausnahme:
+  \(\varphi_0\) = Hauptquerkraftrichtung. \(\theta\) = Neigung der
+  Beton-Hauptdruckspannung \(\sigma_{c3}\); \(\vartheta\) = Winkel Hauptbewehrung
+  ↔ Hauptrichtung Querkraft (SIA); \(\alpha\) = Druckfeldneigung.
 
 !!! note "Tool-Label = ASCII"
     Die Spalte **Tool-Label** enthält ausschliesslich ASCII (für die Verwendung in
@@ -56,6 +57,7 @@ Grössen, die die Norm nicht vollständig führt.
 | Schubbewehrung (vertikal) | \(a_{sz}\) | `a_sz` | Seelhofer (2009) |
 | Bewehrungsgehalt Zug-/Druckzone | \(\rho,\ \rho'\) | `rho`, `rho'` | SIA |
 | Querkraftbewehrungsgehalt | \(\rho_w,\ \rho_z\) | `rho_w`, `rho_z` | SIA / Seelhofer |
+| Erforderliche Bewehrungskraft je Länge (\(a_s\,f_{yd}\)) | \(n_{req}\) | `n_req` | Sandwich/Marti |
 
 ### Schnittgrössen
 
@@ -67,9 +69,18 @@ Grössen, die die Norm nicht vollständig führt.
 | Drillmoment (Bem.) | \(m_{xyd}\) | `m_xyd` | SIA |
 | Biege-/Drillmoment (schief) | \(m_\xi,\ m_\eta,\ m_{\xi\eta}\) | `m_xi`, `m_eta`, `m_xieta` | Seelhofer |
 | Normalkraft x / y / xy | \(n_x,\ n_y,\ n_{xy}\) | `n_x`, `n_y`, `n_xy` | Seelhofer |
+| Betonhauptdruckkraft je Deckel unten/oben | \(n_{c3u},\ n_{c3o}\) | `n_c3u`, `n_c3o` | Seelhofer |
 | Querkraft x / y | \(v_x,\ v_y\) | `v_x`, `v_y` | Seelhofer (SIA: \(v_d\)) |
 | Hauptquerkraft | \(v_0\) | `v_0` | Seelhofer (2006) |
 | Querkraft pro Länge (Bem.) | \(v_d\) | `v_d` | SIA |
+| Querkraftwiderstandsbeiwert (Dehnung) | \(k_d\) | `k_d` | SIA |
+| Grösstkornbeiwert | \(k_g\) | `k_g` | SIA |
+| Bezugsdehnung Zugbewehrung (Querkraft) | \(\varepsilon_v\) | `eps_v` | SIA |
+| Grösstkorn Gesteinskörnung | \(D_{max}\) | `D_max` | SIA |
+| Kern-Druckfeldneigung | \(\theta_v\) | `theta_v` | Seelhofer (Kern) |
+| Nominelle Kern-Schubspannung (\(= v_0/d_v\)) | \(\tau_0\) | `tau_0` | Seelhofer/Marti (2006) |
+| Abminderungsbeiwert geneigtes Kern-Druckfeld | \(k_{c,kern}\) | `kc_kern` | Seelhofer |
+| Hauptquerkraftrichtung (nicht Bewehrungswinkel) | \(\varphi_0\) | `phi_0` | Seelhofer/Marti (2006) |
 
 ### Widerstände
 
@@ -79,6 +90,7 @@ Grössen, die die Norm nicht vollständig führt.
 | Biegewid. x / y, pos. Moment (unten) | \(m_{x,Rd},\ m_{y,Rd}\) | `m_xRd`, `m_yRd` | SIA (Gl. 34) |
 | Biegewid. x / y, neg. Moment (oben) | \(m'_{x,Rd},\ m'_{y,Rd}\) | `m'_xRd`, `m'_yRd` | SIA (Gl. 34) |
 | Querkraft-/Durchstanzwiderstand | \(v_{Rd}\) | `v_Rd` | SIA |
+| Querkraftwiderstand geneigtes Kern-Druckfeld | \(v_{Rd,c}\) | `v_Rdc` | Seelhofer/SIA |
 
 ### Material
 
@@ -90,10 +102,14 @@ Grössen, die die Norm nicht vollständig führt.
 | Reduzierte Druckfestigkeit (Scheibe) | \(k_c\,f_{cd}\) | `kc_fcd` | SIA |
 | Beiwert Betonfestigkeit | \(k_c\) | `k_c` | SIA |
 | Schubspannungsgrenze | \(\tau_{cd}\) | `tau_cd` | SIA |
+| Teilsicherheitsbeiwert Beton | \(\gamma_c\) | `gamma_c` | SIA |
 | Stahlfliessgrenze (Bem.) | \(f_{yd}\) | `f_yd` | SIA (Tab. 9) |
 | Charakt. Stahlfliessgrenze | \(f_{yk}\) | `f_yk` | SIA |
+| E-Modul Betonstahl | \(E_s\) | `E_s` | SIA |
 | Stahlspannung (Bem.) | \(\sigma_{sd}\) | `sigma_sd` | SIA |
+| Spannungsschwingbreite (Ermüdung); zul. \(\Delta\sigma_{s,adm}\) | \(\Delta\sigma_s\) | `delta_sigma_s` | SIA (Ermüdung) |
 | Beton-Hauptdruckspannung | \(\sigma_{c3}\) | `sigma_c3` | Seelhofer (2006) |
+| Beton-Druckspannung (Kontrolle) | \(\sigma_c\) | `sigma_c` | Seelhofer/Sandwich |
 
 ### Geometrie & Winkel
 
@@ -104,21 +120,27 @@ Grössen, die die Norm nicht vollständig führt.
 | Abstand Druckbewehrung v. Druckrand | \(d'\) | `d'` | SIA |
 | Wirksame statische Höhe (Querkraft) | \(d_v\) | `d_v` | SIA |
 | Hebelarm der inneren Kräfte | \(z\) | `z` | SIA |
-| Bewehrungswinkel (schief) | \(\psi\) | `psi` | Seelhofer |
-| Scharzwischenwinkel | \(\varphi\) | `phi` | Seelhofer |
+| Sandwich-Deckeldicke unten/oben | \(t_u,\ t_o\) | `t_u`, `t_o` | Seelhofer |
+| Betonüberdeckung unten/oben | \(c_u,\ c_o\) | `c_u`, `c_o` | SIA |
+| Bewehrungswinkel = Scharzwischenwinkel (schief) | \(\psi\) | `psi` | Seelhofer |
 | Neigung Beton-Hauptdruckspannung | \(\theta\) | `theta` | Seelhofer |
 | Winkel Hauptbewehrung ↔ Querkraft | \(\vartheta\) | `vartheta` | SIA |
 | Druckfeldneigung | \(\alpha\) | `alpha` | SIA |
 | Schiefe Koordinaten | \(\xi,\ \eta\) | `xi`, `eta` | Seelhofer |
+| Ausnutzungsgrad Querkraft (\(\eta\) = Auslastung, nicht schiefe Koordinate) | \(\eta_v\) | `eta_v` | Seelhofer |
+| Ausnutzungsgrad geneigtes Kern-Druckfeld | \(\eta_{kern}\) | `eta_kern` | Seelhofer |
+| Betonausnutzung je Deckel unten/oben | \(\eta_{c,u},\ \eta_{c,o}\) | `eta_cu`, `eta_co` | Seelhofer |
+| Gesamt-Ausnutzungsgrad | \(\eta_{total}\) | `eta_total` | Seelhofer |
 
 ## 3. Schiefwinklige Bewehrung
 
 Bei schief geführter Bewehrung beschreiben die schiefen Koordinaten \(\xi\) und
 \(\eta\) die beiden Bewehrungsrichtungen: \(\xi\) fällt mit der lokalen
 \(x\)-Achse (1. Lage) zusammen, \(\eta\) ist die 2., schiefe Lage. Der
-Bewehrungswinkel \(\psi\) (bzw. der Scharzwischenwinkel \(\varphi\), \(\psi =
-\varphi\)) liegt zwischen den Richtungen; der orthogonale Fall ist der Grenzfall
-\(\psi = 90^\circ\), in dem \(\xi \to x\) und \(\eta \to y\) übergehen.
+Bewehrungswinkel \(\psi\) (= Scharzwischenwinkel, durchgängig \(\psi\); \(\varphi\)
+wird hierfür **nicht** verwendet, SIA 262: \(\varphi\) = Kriechzahl) liegt zwischen
+den Richtungen; der orthogonale Fall ist der Grenzfall \(\psi = 90^\circ\), in dem
+\(\xi \to x\) und \(\eta \to y\) übergehen.
 
 - **Bewehrung der schiefen Lage:** Layer-Index \(n\), also \(a_{snu}\) (unten)
   und \(a_{sno}\) (oben). Im orthogonalen Grenzfall gilt \(n \to y\), d. h.
@@ -141,10 +163,17 @@ SIA eine **andere** Bedeutung; im Werkzeug/Wiki gilt die Seelhofer-Bedeutung:
 
 | Symbol | Bedeutung hier (Seelhofer) | Bedeutung in SIA 262 |
 |---|---|---|
-| \(\psi\) | Bewehrungswinkel (schiefer Fall) | Plattenrotation |
+| \(\psi\) | Bewehrungswinkel = Scharzwischenwinkel (schiefer Fall) | Plattenrotation |
 | \(\xi\) | schiefe Koordinate 1 (= \(x\)) | Verhältnis der Verbundfestigkeiten |
 | \(\zeta\) | **nicht** als schiefe Koordinate verwendet | Verhältnis der Betonstauchungen |
 | \(\theta\) | Neigung Beton-Hauptdruckspannung \(\sigma_{c3}\) | Abbiegewinkel des Bewehrungsstabs |
+| \(\eta\) | schiefe Koordinate 2 (nur in Transformationsformeln) **und** Ausnutzungsgrad (Ergebnis-Keys `eta_v`/`eta_kern`/`eta_total`; Kontext eindeutig) | Umrechnungs-/Reduktionsfaktor |
+
+Die Doppelbelegung von \(\eta\) ist **bewusst** gewählt: in den Transformationsformeln
+des schiefen Falls bezeichnet \(\eta\) die schiefe Koordinate 2 (Achse), in den
+Ergebnis-Schlüsseln (`eta_v`, `eta_kern`, `eta_c,u`/`eta_c,o`, `eta_total`) den
+Ausnutzungsgrad. Der Kontext (Formel vs. Ergebnis-Schlüssel) trennt beide
+Bedeutungen eindeutig.
 
 ## 5. Umstellung der Bezeichnungen (Legacy → Neu)
 

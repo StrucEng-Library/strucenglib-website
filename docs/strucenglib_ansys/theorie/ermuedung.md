@@ -108,12 +108,12 @@ sperrend, die Zustandszuordnung verbleibt beim Anwender.
 $$
 W = \frac{b\,h^2}{6},
 \qquad
-M_{cr} = f_{ctm}\,W,
+m_{cr} = f_{ctm}\,W,
 \qquad
 f_{ctm} = 0{,}3\,f_{ck}^{2/3};
 $$
 
-Warnung *ungerissen*, falls \( \lvert m_{\alpha,z}\rvert < M_{cr} \).
+Warnung *ungerissen*, falls \( \lvert m_{\alpha,z}\rvert < m_{cr} \).
 
 **Sandwichdeckel** (grösste Hauptzugspannung am Deckel):
 

@@ -35,8 +35,8 @@ der plastischen Lagenmomente einen unteren Grenzwert der Lagenwiderstände bilde
 - Vier Bewehrungslagen: Lage 1/2 unten, Lage 3/4 oben (Lage 1 und 4 aussen). Die
   beiden äusseren Lagen (1, 4) verlaufen in derselben Richtung, die inneren (2, 3)
   in der jeweils anderen.
-- Schiefe Bewehrung: ein Scharzwischenwinkel \( \varphi \) je Plattenseite, Schar
-  1 unter \( \alpha \), Schar 2 unter \( \alpha + \varphi \); \( 0 < \varphi < \pi \).
+- Schiefe Bewehrung: ein Scharzwischenwinkel \( \psi \) je Plattenseite, Schar
+  1 unter \( \alpha \), Schar 2 unter \( \alpha + \psi \); \( 0 < \psi < \pi \).
 - **Duktilität / plastische Umlagerung** ohne rechnerischen Verformungsnachweis
   nur zulässig, solange die bezogene Druckzonenhöhe je Lage die
   Duktilitätsgrenze einhält (siehe unten).
@@ -44,7 +44,7 @@ der plastischen Lagenmomente einen unteren Grenzwert der Lagenwiderstände bilde
 !!! note "Notation"
     \(x, y\) liegen in der Plattenmittelebene; **u** = unten, **o** = oben.
     **Zug positiv**; Momente positiv = Zug an der Unterseite (unten). Schar 1 (= ξ)
-    verläuft unter \( \alpha \), Schar 2 (= η) unter \( \alpha + \varphi \) zur
+    verläuft unter \( \alpha \), Schar 2 (= η) unter \( \alpha + \psi \) zur
     x-Achse. Einheiten: \(m\) [Nmm/mm], \(f\) [N/mm²], \(a_s\) [mm²/mm],
     Längen [mm], Winkel [rad]. Die durchgängige Konvention legt die
     [Theorie-Übersicht](uebersicht.md) fest. Alle Symbole:
@@ -54,13 +54,13 @@ der plastischen Lagenmomente einen unteren Grenzwert der Lagenwiderstände bilde
 
 ### Momententransformation und Hauptmomente
 
-In eine um \( \varphi \) gedrehte Richtung transformieren sich die Momente nach
+In eine um \( \psi \) gedrehte Richtung transformieren sich die Momente nach
 
 $$
 \begin{aligned}
-m_n  &= m_x\cos^2\varphi + m_y\sin^2\varphi + 2\,m_{xy}\sin\varphi\cos\varphi, \\
-m_t  &= m_x\sin^2\varphi + m_y\cos^2\varphi - 2\,m_{xy}\sin\varphi\cos\varphi, \\
-m_{tn} &= (m_y - m_x)\sin\varphi\cos\varphi + m_{xy}\,(\cos^2\varphi - \sin^2\varphi).
+m_n  &= m_x\cos^2\psi + m_y\sin^2\psi + 2\,m_{xy}\sin\psi\cos\psi, \\
+m_t  &= m_x\sin^2\psi + m_y\cos^2\psi - 2\,m_{xy}\sin\psi\cos\psi, \\
+m_{tn} &= (m_y - m_x)\sin\psi\cos\psi + m_{xy}\,(\cos^2\psi - \sin^2\psi).
 \end{aligned}
 $$
 
@@ -103,30 +103,30 @@ Die Form mit \( k = k' = 1 \) entspricht dem Normformat der Fliessbedingungen
 
 ### Schiefe Bewehrung
 
-Bei schief geführter Bewehrung (\( \varphi \ne 90^\circ \)) werden die Momente
+Bei schief geführter Bewehrung (\( \psi \ne 90^\circ \)) werden die Momente
 zuerst in die schiefen Komponenten \( m_\xi,\, m_\eta,\, m_{\xi\eta} \) der
 Bewehrungsrichtungen transformiert:
 
 $$
 \begin{aligned}
-m_\xi      &= m_x\sin\varphi + m_y\cos\varphi\,\cot\varphi - 2\,m_{xy}\cos\varphi, \\
-m_\eta     &= m_y / \sin\varphi, \\
-m_{\xi\eta} &= m_{xy} - m_y\,\cot\varphi.
+m_\xi      &= m_x\sin\psi + m_y\cos\psi\,\cot\psi - 2\,m_{xy}\cos\psi, \\
+m_\eta     &= m_y / \sin\psi, \\
+m_{\xi\eta} &= m_{xy} - m_y\,\cot\psi.
 \end{aligned}
 $$
 
-Die Bemessungsgleichungen lauten dann mit dem Faktor \( 1/\sin\varphi \):
+Die Bemessungsgleichungen lauten dann mit dem Faktor \( 1/\sin\psi \):
 
 $$
 \begin{aligned}
-m_{wd1}^{u} &\ge \tfrac{1}{\sin\varphi}\bigl( m_\xi  + k\,\lvert m_{\xi\eta}\rvert\bigr), &
-m_{wd2}^{u} &\ge \tfrac{1}{\sin\varphi}\bigl( m_\eta + \tfrac{1}{k}\,\lvert m_{\xi\eta}\rvert\bigr), \\[2pt]
-m_{wd1}^{o} &\ge \tfrac{1}{\sin\varphi}\bigl(-m_\xi  + k'\,\lvert m_{\xi\eta}\rvert\bigr), &
-m_{wd2}^{o} &\ge \tfrac{1}{\sin\varphi}\bigl(-m_\eta + \tfrac{1}{k'}\,\lvert m_{\xi\eta}\rvert\bigr).
+m_{wd1}^{u} &\ge \tfrac{1}{\sin\psi}\bigl( m_\xi  + k\,\lvert m_{\xi\eta}\rvert\bigr), &
+m_{wd2}^{u} &\ge \tfrac{1}{\sin\psi}\bigl( m_\eta + \tfrac{1}{k}\,\lvert m_{\xi\eta}\rvert\bigr), \\[2pt]
+m_{wd1}^{o} &\ge \tfrac{1}{\sin\psi}\bigl(-m_\xi  + k'\,\lvert m_{\xi\eta}\rvert\bigr), &
+m_{wd2}^{o} &\ge \tfrac{1}{\sin\psi}\bigl(-m_\eta + \tfrac{1}{k'}\,\lvert m_{\xi\eta}\rvert\bigr).
 \end{aligned}
 $$
 
-Für \( \varphi = 90^\circ \) (\( \sin\varphi = 1,\ \cos\varphi = 0 \)) gilt
+Für \( \psi = 90^\circ \) (\( \sin\psi = 1,\ \cos\psi = 0 \)) gilt
 \( m_\xi = m_x,\ m_\eta = m_y,\ m_{\xi\eta} = m_{xy} \), und die Gleichungen gehen
 exakt in die orthogonale Form über.
 
@@ -149,7 +149,7 @@ Welcher Biegewiderstand welcher Lage zugeordnet wird, steuert die Richtung der
 4. Lage; die statische Höhe ist dagegen rein positionsbezogen (Lage 1 und 4
 aussen, Lage 2 und 3 innen).
 
-### Erforderlicher Biegewiderstand und MRd-Umkehrung
+### Erforderlicher Biegewiderstand und m_Rd-Umkehrung
 
 Der plastische Biegewiderstand einer Lage ohne Druckbewehrung beträgt
 
@@ -186,7 +186,7 @@ Bei
 
 $$ m > \frac{f_{cd}\,d_L^2}{2} $$
 
-wird das Wurzelargument der MRd-Umkehrung negativ — der Querschnitt ist zu klein.
+wird das Wurzelargument der m_Rd-Umkehrung negativ — der Querschnitt ist zu klein.
 Die Anwendung setzt dann das Flag `flag_m_exzess` und markiert \( a_s \) und
 \( x/d \) der Lage als ungültig (kein Abbruch). Diese Schranke liegt deutlich
 über der \( x/d \)-Grenze; eine Momentenüberschreitung ist daher stets auch eine
@@ -197,7 +197,7 @@ Duktilitätsverletzung.
 Bezugsgrössen sind je Plattenseite \( m_x, m_y, m_{xy} \) (orthogonal) bzw. nach
 Transformation \( m_\xi, m_\eta, m_{\xi\eta} \) (schief). Die Tabelle ist für
 \( k = 1 \) formuliert; die orthogonale Form entspricht der schiefen mit
-\( \sin\varphi = 1 \) und \( \xi \to x,\ \eta \to y \). Fall **U3** (keine
+\( \sin\psi = 1 \) und \( \xi \to x,\ \eta \to y \). Fall **U3** (keine
 Bewehrung) ist zuerst zu prüfen — er hat Vorrang vor U2a und U2b. Die obere
 Seite (O1 / O2a / O2b / O3) verläuft analog mit \( -m_\xi,\, -m_\eta \) und
 \( k' \).
@@ -205,22 +205,22 @@ Seite (O1 / O2a / O2b / O3) verläuft analog mit \( -m_\xi,\, -m_\eta \) und
 | Fall | Bedingung (unten) | Konsequenz |
 |---|---|---|
 | **U1** — beide Scharen | \( m_\xi + \lvert m_{\xi\eta}\rvert > 0 \) und \( m_\eta + \lvert m_{\xi\eta}\rvert > 0 \) | \( m_{wd1}^{u}, m_{wd2}^{u} \) nach Parameterform; \( k_{u}^{act} = k \) |
-| **U2a** — Schar 1 entfällt | \( m_\xi + \lvert m_{\xi\eta}\rvert \le 0 \), nicht U3 | \( m_{wd1}^{u} = 0 \); \( k = -m_\xi/\lvert m_{\xi\eta}\rvert \); \( m_{wd2}^{u} \ge \tfrac{1}{\sin\varphi}\bigl(m_\eta - m_{\xi\eta}^2/m_\xi\bigr) \) |
-| **U2b** — Schar 2 entfällt | \( m_\eta + \lvert m_{\xi\eta}\rvert \le 0 \), nicht U3 | \( m_{wd2}^{u} = 0 \); \( k = \lvert m_{\xi\eta}\rvert/(-m_\eta) \); \( m_{wd1}^{u} \ge \tfrac{1}{\sin\varphi}\bigl(m_\xi - m_{\xi\eta}^2/m_\eta\bigr) \) |
+| **U2a** — Schar 1 entfällt | \( m_\xi + \lvert m_{\xi\eta}\rvert \le 0 \), nicht U3 | \( m_{wd1}^{u} = 0 \); \( k = -m_\xi/\lvert m_{\xi\eta}\rvert \); \( m_{wd2}^{u} \ge \tfrac{1}{\sin\psi}\bigl(m_\eta - m_{\xi\eta}^2/m_\xi\bigr) \) |
+| **U2b** — Schar 2 entfällt | \( m_\eta + \lvert m_{\xi\eta}\rvert \le 0 \), nicht U3 | \( m_{wd2}^{u} = 0 \); \( k = \lvert m_{\xi\eta}\rvert/(-m_\eta) \); \( m_{wd1}^{u} \ge \tfrac{1}{\sin\psi}\bigl(m_\xi - m_{\xi\eta}^2/m_\eta\bigr) \) |
 | **U3** — keine Bewehrung | invariant \( m_1 \le 0 \) (hinreichend: beide Ausdrücke \( \le 0 \); nach k-Anpassung: verbleibendes Moment \( \le 0 \)) | \( m_{wd1}^{u} = m_{wd2}^{u} = 0 \); \( k_{u}^{act} = 0 \) |
 
 !!! note "Prüfreihenfolge je Plattenseite"
-    1. Schiefe Transformation (falls \( \varphi \ne 90^\circ \)), sonst direkt.
+    1. Schiefe Transformation (falls \( \psi \ne 90^\circ \)), sonst direkt.
     2. Beide rechten Seiten mit gewähltem \( k \) berechnen.
     3. Beide \( \le 0 \) → Fall U3 / O3 (keine Bewehrung, \( k^{act} = 0 \)).
     4. Genau eine Seite \( < 0 \) → Mischfall: \( k \) anpassen, verbleibendes
        Moment neu berechnen; ist es \( \le 0 \) → ebenfalls U3 / O3
        (Schlussprüfung).
-    5. MRd-Umkehrung je Lage mit der Lagenzuordnung; \( x/d \) und Flags setzen.
+    5. m_Rd-Umkehrung je Lage mit der Lagenzuordnung; \( x/d \) und Flags setzen.
 
     Im Sonderfall \( m_{\xi\eta} = 0 \) ist das fallbestimmte \( k \) nicht
-    definiert; dann wird direkt mit \( m_{wd1} = \max(m_\xi, 0)/\sin\varphi \) und
-    \( m_{wd2} = \max(m_\eta, 0)/\sin\varphi \) bemessen.
+    definiert; dann wird direkt mit \( m_{wd1} = \max(m_\xi, 0)/\sin\psi \) und
+    \( m_{wd2} = \max(m_\eta, 0)/\sin\psi \) bemessen.
 
 | Sonderfall je Lage | Bedingung | Konsequenz |
 |---|---|---|
@@ -230,7 +230,7 @@ Seite (O1 / O2a / O2b / O3) verläuft analog mit \( -m_\xi,\, -m_\eta \) und
 ## Bezug zur Anwendung
 
 - Eingabefelder (Geometrie \( h \), Deckungen \( c_u/c_o \), Stabdurchmesser
-  \( d_1\dots d_4 \), Scharwinkel \( \alpha/\varphi \), Material \( f_{cd}/f_{yd} \)):
+  \( d_1\dots d_4 \), Scharwinkel \( \alpha/\psi \), Material \( f_{cd}/f_{yd} \)):
   [Eingaben (Referenz)](../referenz/eingaben.md).
 - Ergebnisgrössen (erforderliche Bewehrung je Lage \( a_{sxu} \dots \),
   Biegewiderstände `m_wd1_u`/`m_wd2_u`/`m_wd1_o`/`m_wd2_o`, `x_d_1`…`x_d_4`,
@@ -244,7 +244,7 @@ Seite (O1 / O2a / O2b / O3) verläuft analog mit \( -m_\xi,\, -m_\eta \) und
 - [Seelhofer (2009)](literatur.md#seelhofer2009) — massgebende Quelle der
   Normalmomenten-Fliessbedingung, Momententransformation, Bemessungsgleichungen
   und Fallunterscheidungen (Kap. 6.4.2).
-- [Amsler (2013)](literatur.md#amsler2013) — Biegewiderstände, MRd-Umkehrung,
+- [Amsler (2013)](literatur.md#amsler2013) — Biegewiderstände, m_Rd-Umkehrung,
   statische Höhen und Lagenbemessung.
 - [SIA 262 (2025)](literatur.md#sia262) — normative Fliessbedingungen der Platten,
   Spannungsblock und Duktilitätsgrenze \( x/d \).

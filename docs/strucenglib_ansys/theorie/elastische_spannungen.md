@@ -52,7 +52,7 @@ Gemeinsame elastische Grundlage beider Abschnitte:
   Rissmoments (ungerissen, Zustand I), ist der Zustand-II-Ansatz unzulässig (vgl.
   [Ermüdung — Rissmoment](ermuedung.md#rissmoment-zustand-i-grenze)).
 - Abschnitt A: Rechteckquerschnitt, Zugbewehrung im Abstand \( d \) vom
-  Druckrand, optionale Druckbewehrung im Abstand \( d_2 \); keine Vorspannung.
+  Druckrand, optionale Druckbewehrung im Abstand \( d' \); keine Vorspannung.
 - Abschnitt B: gerissene Scheibe mit **orthogonaler** Bewehrung
   (Standardfall \( \psi_x = 0,\ \psi_y = 90^\circ \)); fiktive, drehbare,
   spannungsfreie Risse, einachsiger Betondruck parallel zur Rissrichtung.
@@ -85,64 +85,64 @@ Materialkatalog.
 ### Abschnitt A — Plattenquerschnitt unter Normalmomenten
 
 Notation: \( b \) Querschnittsbreite (je Laufmeter \( b = 1 \) mm), \( h \) Dicke,
-\( A_s \) Zugbewehrung im Abstand \( d \) vom Druckrand, \( A_{s2} \)
-Druckbewehrung im Abstand \( d_2 \); \( M \) Biegemoment, \( N \) Normalkraft
+\( a_s \) Zugbewehrung im Abstand \( d \) vom Druckrand, \( a_{s2} \)
+Druckbewehrung im Abstand \( d' \); \( m \) Biegemoment, \( n \) Normalkraft
 (Druck positiv), bezogen auf die Querschnittsmitte \( h/2 \).
 
-#### Reine Biegung (\( N = 0 \))
+#### Reine Biegung (\( n = 0 \))
 
 Die **Druckzonenhöhe** \( x \) folgt aus dem Kräftegleichgewicht am gerissenen
 Querschnitt (erstes Moment aller ideellen Teilflächen um die Nulllinie gleich
 null):
 
-$$ \frac{b}{2}\,x^2 + \alpha_e\,(A_s + A_{s2})\,x - \alpha_e\,(A_s\,d + A_{s2}\,d_2) = 0 $$
+$$ \frac{b}{2}\,x^2 + \alpha_e\,(a_s + a_{s2})\,x - \alpha_e\,(a_s\,d + a_{s2}\,d') = 0 $$
 
 mit der physikalischen (positiven) Wurzel
 
-$$ x = \frac{-\alpha_e\,(A_s + A_{s2}) + \sqrt{\bigl(\alpha_e\,(A_s + A_{s2})\bigr)^2 + 2\,b\,\alpha_e\,(A_s\,d + A_{s2}\,d_2)}}{b} \qquad [\text{mm}]. $$
+$$ x = \frac{-\alpha_e\,(a_s + a_{s2}) + \sqrt{\bigl(\alpha_e\,(a_s + a_{s2})\bigr)^2 + 2\,b\,\alpha_e\,(a_s\,d + a_{s2}\,d')}}{b} \qquad [\text{mm}]. $$
 
 Das **Trägheitsmoment** des beton-ideellen Querschnitts im Zustand II beträgt
 
-$$ I_{II} = \frac{b\,x^3}{3} + \alpha_e\,A_s\,(d - x)^2 + \alpha_e\,A_{s2}\,(x - d_2)^2 \qquad [\text{mm}^4]. $$
+$$ I_{II} = \frac{b\,x^3}{3} + \alpha_e\,a_s\,(d - x)^2 + \alpha_e\,a_{s2}\,(x - d')^2 \qquad [\text{mm}^4]. $$
 
 Damit ergeben sich die Spannungen zu
 
 $$
 \begin{aligned}
-\sigma_c   &= \frac{M\,x}{I_{II}}, &&\quad (\text{Druck} > 0,\ \text{Druckrand}) \\[2pt]
-\sigma_s   &= -\,\frac{\alpha_e\,M\,(d - x)}{I_{II}}, &&\quad (\text{Zug} < 0,\ \text{Zugbewehrung}) \\[2pt]
-\sigma_{s2} &= \frac{\alpha_e\,M\,(x - d_2)}{I_{II}}, &&\quad (\text{nur } A_{s2} > 0).
+\sigma_c   &= \frac{m\,x}{I_{II}}, &&\quad (\text{Druck} > 0,\ \text{Druckrand}) \\[2pt]
+\sigma_s   &= -\,\frac{\alpha_e\,m\,(d - x)}{I_{II}}, &&\quad (\text{Zug} < 0,\ \text{Zugbewehrung}) \\[2pt]
+\sigma_{s2} &= \frac{\alpha_e\,m\,(x - d')}{I_{II}}, &&\quad (\text{nur } a_{s2} > 0).
 \end{aligned}
 $$
 
-Für den einfach bewehrten Querschnitt (\( A_{s2} = 0 \)) gilt mit dem inneren
-Hebelarm \( z = d - x/3 \) die Kontrollbeziehung \( \sigma_s = -M/(A_s\,z) \).
+Für den einfach bewehrten Querschnitt (\( a_{s2} = 0 \)) gilt mit dem inneren
+Hebelarm \( z = d - x/3 \) die Kontrollbeziehung \( \sigma_s = -m/(a_s\,z) \).
 
 - \( x \) — Druckzonenhöhe [mm]; \( I_{II} \) — Trägheitsmoment Zustand II [mm⁴]
 - \( \sigma_c \) — Betondruckspannung am Druckrand [N/mm²]
 - \( \sigma_s,\ \sigma_{s2} \) — Spannung in Zug- bzw. Druckbewehrung [N/mm²]
-- \( M \) — Biegemoment [Nmm] (je Laufmeter [Nmm/mm])
+- \( m \) — Biegemoment [Nmm] (je Laufmeter [Nmm/mm])
 
-#### Biegung mit Normalkraft (\( M + N \))
+#### Biegung mit Normalkraft (\( m + n \))
 
-Mit der Wirkungslinie der Normalkraft ab Druckrand \( e_d = h/2 - M/N \) [mm] führt
+Mit der Wirkungslinie der Normalkraft ab Druckrand \( e_d = h/2 - m/n \) [mm] führt
 das erste Moment der beton-ideellen Teilflächen um diese Wirkungslinie auf eine
 **kubische Gleichung** in \( x \):
 
-$$ \frac{b}{6}\,x^3 - \frac{b\,e_d}{2}\,x^2 + \alpha_e\!\sum_j A_j\,(d_j - e_d)\,x - \alpha_e\!\sum_j A_j\,(d_j - e_d)\,d_j = 0, $$
+$$ \frac{b}{6}\,x^3 - \frac{b\,e_d}{2}\,x^2 + \alpha_e\!\sum_j a_j\,(d_j - e_d)\,x - \alpha_e\!\sum_j a_j\,(d_j - e_d)\,d_j = 0, $$
 
-wobei über die Bewehrungslagen \( j \) (\( A_s \) bei \( d \), \( A_{s2} \) bei
-\( d_2 \)) summiert wird. Maßgebend ist die kleinste physikalisch sinnvolle reelle
+wobei über die Bewehrungslagen \( j \) (\( a_s \) bei \( d \), \( a_{s2} \) bei
+\( d' \)) summiert wird. Maßgebend ist die kleinste physikalisch sinnvolle reelle
 Wurzel mit \( 0 < x \le h \); die Lösung erfolgt geschlossen (Cardano-Verfahren,
 siehe [Lösung der Polynome](#losung-der-polynome)). Mit dem ersten Moment
-\( A^\* = \tfrac{b\,x^2}{2} + \alpha_e A_s\,(x - d)\,[+\,\alpha_e A_{s2}\,(x - d_2)] \)
-und der Krümmungsgrösse \( E_c\,\kappa = N / A^\* \) ergeben sich die Spannungen:
+\( A^\* = \tfrac{b\,x^2}{2} + \alpha_e a_s\,(x - d)\,[+\,\alpha_e a_{s2}\,(x - d')] \)
+und der Krümmungsgrösse \( E_c\,\kappa = n / A^\* \) ergeben sich die Spannungen:
 
 $$
 \begin{aligned}
 \sigma_c   &= (E_c\,\kappa)\,x, \\
 \sigma_s   &= \alpha_e\,(E_c\,\kappa)\,(x - d), &&\quad (x < d \Rightarrow \text{Zug} < 0) \\
-\sigma_{s2} &= \alpha_e\,(E_c\,\kappa)\,(x - d_2), &&\quad (\text{nur } A_{s2} > 0).
+\sigma_{s2} &= \alpha_e\,(E_c\,\kappa)\,(x - d'), &&\quad (\text{nur } a_{s2} > 0).
 \end{aligned}
 $$
 
@@ -153,8 +153,8 @@ Bewehrungsrichtung \( \alpha \) transformiert (Tensorrotation):
 
 $$ m_\alpha = m_x\cos^2\alpha + m_y\sin^2\alpha + 2\,m_{xy}\sin\alpha\cos\alpha \qquad [\text{Nmm/mm}]. $$
 
-\( m_\alpha \) wird je Bewehrungsrichtung separat als \( M \) eingesetzt (mit
-\( b = 1 \) mm, \( A_s = a_s \) [mm²/mm]). Diese Transformation gilt für orthogonale
+\( m_\alpha \) wird je Bewehrungsrichtung separat als \( m \) eingesetzt (mit
+\( b = 1 \) mm, \( a_s \) [mm²/mm]). Diese Transformation gilt für orthogonale
 und schiefe Bewehrung (\( \alpha \) = Scharwinkel) und ist die für den
 **Ermüdungsnachweis** maßgebende Variante, da das Schnittgrössenpaar (Ober- und
 Unterlast) ohne Drillzuschlag konsistent transformiert wird.
@@ -212,7 +212,7 @@ als Kontrolle:
 $$
 \text{reiner Schub:}\quad \cot^4\theta_r = \frac{\rho_x\,(1 + n\,\rho_y)}{\rho_y\,(1 + n\,\rho_x)} \approx \frac{\rho_x}{\rho_y},
 \qquad
-\text{reiner Zug } \sigma_1 \text{ unter } \phi \ (n=0):\quad \cot\theta_r = \left(\frac{\rho_x}{\rho_y}\,\tan\phi\right)^{1/3}.
+\text{reiner Zug } \sigma_1 \text{ unter } \psi \ (n=0):\quad \cot\theta_r = \left(\frac{\rho_x}{\rho_y}\,\tan\psi\right)^{1/3}.
 $$
 
 **Spannungen bei bekanntem \( \theta_r \).** Aus dem inversen Stoffgesetz folgen die
@@ -247,9 +247,9 @@ Kriterien (\( 0 < x \le h \) bzw. \( \sigma_{c3} < 0 \)) ausgewählt.
 
 | Situation | Modell | Maßgebende Gleichungen | Ausgabe |
 |---|---|---|---|
-| Plattenquerschnitt, reine Biegung (\( N = 0 \)) | Zustand II, Abschnitt A | quadratische Nulllinie, \( I_{II} \) | \( \sigma_c,\ \sigma_s,\ \sigma_{s2} \) |
+| Plattenquerschnitt, reine Biegung (\( n = 0 \)) | Zustand II, Abschnitt A | quadratische Nulllinie, \( I_{II} \) | \( \sigma_c,\ \sigma_s,\ \sigma_{s2} \) |
 | Plattenquerschnitt, Biegung + Normalkraft | Zustand II, Abschnitt A | kubische Nulllinie (Cardano) | \( \sigma_c,\ \sigma_s,\ \sigma_{s2} \) |
-| Einfach / doppelt bewehrt | Abschnitt A | \( A_{s2} = 0 \) bzw. \( A_{s2} > 0 \) | zusätzlich \( \sigma_{s2} \) |
+| Einfach / doppelt bewehrt | Abschnitt A | \( a_{s2} = 0 \) bzw. \( a_{s2} > 0 \) | zusätzlich \( \sigma_{s2} \) |
 | Sandwichdeckel (Scheibe) | elastische CMM, Abschnitt B | Quartik in \( \cot\theta_r \) (Ferrari) | \( \sigma_{sx},\ \sigma_{sy},\ \sigma_{c3} \) |
 
 !!! note "Geltungsbereich der elastischen CMM"

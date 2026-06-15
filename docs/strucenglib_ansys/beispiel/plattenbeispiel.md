@@ -163,7 +163,7 @@ Eingabe-Zusammenfassung (Platzhalterwerte ersetzen):
 |---|---|---|
 | Lastniveau | – | Gebrauchslasten (GZG) |
 | Modell | `Modell` | … |
-| Ist-Bewehrung x / y | `t_As_x` / `t_As_y` | … / … mm²/mm |
+| Ist-Bewehrung x / y | `t_as_x` / `t_as_y` | … / … mm²/mm |
 | Beton | `fck` | … N/mm² |
 | Stahl | `fyd` | … N/mm² |
 
@@ -196,7 +196,7 @@ Eingabe-Zusammenfassung (Platzhalterwerte ersetzen):
 | Modus | `ErmuedungModus` | … (Nachweis / Bemessung) |
 | Result-Set Oberlast | `Lastfall_Ober` | … |
 | Result-Set Unterlast | `Lastfall_Unter` | … |
-| Ist-Bewehrung x / y | `t_As_x` / `t_As_y` | … / … mm²/mm |
+| Ist-Bewehrung x / y | `t_as_x` / `t_as_y` | … / … mm²/mm |
 | zul. Schwingbreite | `Delta_sigma_adm` | … N/mm² (nur Modus *Bemessung*) |
 | Ausgabegrösse | `AusgabeGroesseGZG` | … (z. B. `delta_sigma_max`) |
 

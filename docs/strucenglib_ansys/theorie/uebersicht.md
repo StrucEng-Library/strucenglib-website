@@ -34,7 +34,7 @@ Modellseiten; diese verweisen ihrerseits auf das [Literaturverzeichnis](literatu
 | Festigkeiten / Spannungen / E-Moduln | f, σ | N/mm² |
 | Bewehrungsquerschnitt (Laufmeter) | a_s | mm²/mm |
 | Längen | h, d, c | mm |
-| Winkel in Formeln | α, φ, θ | rad |
+| Winkel in Formeln | α, ψ, θ | rad |
 
 In der Benutzeroberfläche werden Winkel in **Grad** eingegeben und angezeigt; in
 den Formeln dieser Theorie-Seiten stehen sie in **rad**.
@@ -66,14 +66,14 @@ Gebrauchstauglichkeit).
 | Hebelarm | d_v | innerer Hebelarm der Querkraftübertragung [mm] |
 | Plattenseiten | u / o | unten (bottom) / oben (top) |
 | Scharwinkel | α | Winkel der 1. Bewehrungsschar zur lokalen x-Achse [rad] |
-| Scharzwischenwinkel | φ | Winkel zwischen 1. und 2. Bewehrungsschar (Schar 2 unter α + φ) [rad] |
+| Scharzwischenwinkel | ψ | Winkel zwischen 1. und 2. Bewehrungsschar (Schar 2 unter α + ψ) [rad] |
 | Bewehrungsquerschnitt | a_s | erforderlicher Bewehrungsquerschnitt je Laufmeter [mm²/mm] |
 | Stahlspannung | σ_s | Spannung in der Bewehrung [N/mm²] |
 | Betonspannung | σ_c | Spannung im Beton (Druck) [N/mm²] |
 | Spannungsschwingbreite | Δσ_s | Schwingbreite der Stahlspannung (Ermüdung) [N/mm²] |
 | Abminderungsbeiwert Beton | k_c | Beiwert der effektiven Betondruckfestigkeit [-] |
-| Betonfestigkeiten | fcd, fck | Bemessungs- bzw. charakteristische Betondruckfestigkeit [N/mm²] |
-| Stahlfestigkeit | fyd | Bemessungswert der Stahlfliessgrenze [N/mm²] |
+| Betonfestigkeiten | f_cd, f_ck | Bemessungs- bzw. charakteristische Betondruckfestigkeit [N/mm²] |
+| Stahlfestigkeit | f_yd | Bemessungswert der Stahlfliessgrenze [N/mm²] |
 | Zustand II | — | gerissener Querschnitts-/Scheibenzustand (Betonzug vernachlässigt) |
 | CMM | — | Cracked Membrane Model (gerissenes Membranmodell, [Kaufmann 1998](literatur.md#kaufmann1998)) |
 

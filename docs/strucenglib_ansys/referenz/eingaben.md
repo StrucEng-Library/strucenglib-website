@@ -49,14 +49,14 @@ Modell und Grenzzustand.
 | Feld | Caption (UI) | Typ | Default | Einheit | Bedeutung |
 |---|---|---|---|---|---|
 | `alpha_u` | Scharwinkel alpha unten [Grad] | Float | `0.0` | Grad | Scharwinkel α der 1. Bewehrungslage unten zur lokalen x-Achse. |
-| `phi_u` | Scharzwischenwinkel phi unten [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel φ unten (Winkel zwischen Schar 1 und Schar 2). |
+| `psi_u` | Scharzwischenwinkel psi unten [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel ψ unten (Winkel zwischen Schar 1 und Schar 2). |
 | `alpha_o` | Scharwinkel alpha oben [Grad] | Float | `0.0` | Grad | Scharwinkel α der 1. Bewehrungslage oben. |
-| `phi_o` | Scharzwischenwinkel phi oben [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel φ oben. |
+| `psi_o` | Scharzwischenwinkel psi oben [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel ψ oben. |
 
-!!! note "Bedeutung von α und φ"
+!!! note "Bedeutung von α und ψ"
     `alpha` ist der **Scharwinkel der 1. Lage** (Richtung von Schar 1 gegenüber der
-    lokalen x-Achse), `phi` der **Scharzwischenwinkel** (Winkel zwischen Schar 1 und
-    Schar 2). Orthogonale Bewehrung entspricht `alpha = 0` und `phi = 90°` (Schar 1
+    lokalen x-Achse), `psi` der **Scharzwischenwinkel** (Winkel zwischen Schar 1 und
+    Schar 2). Orthogonale Bewehrung entspricht `alpha = 0` und `psi = 90°` (Schar 1
     parallel x, Schar 2 parallel y).
 
 ## Beton
@@ -65,9 +65,9 @@ Modell und Grenzzustand.
 |---|---|---|---|---|---|
 | `BetonNorm` | Beton: Norm | Auswahl | `sia262` | – | `sia262`, `sia269`. |
 | `BetonSorte` | Beton: Sorte | Auswahl | `C30/37` | – | `C30/37`. |
-| `fcd` | fcd [N/mm2] (editierbar) | Float | `20.0` | N/mm² | Bemessungswert der Betondruckfestigkeit (editierbar). |
-| `fck` | fck [N/mm2] (editierbar) | Float | `30.0` | N/mm² | Charakteristische Betondruckfestigkeit (editierbar). |
-| `k_c` | k_c (fc_eff = k_c*fcd, nur einfaches Modell) | Float | `0.55` | – | Abminderungsbeiwert der effektiven Druckfeldfestigkeit. Nur das einfache Sandwichmodell verwendet `fc_eff = k_c · fcd`. |
+| `fcd` | f_cd [N/mm2] (editierbar) | Float | `20.0` | N/mm² | Bemessungswert der Betondruckfestigkeit (editierbar). |
+| `fck` | f_ck [N/mm2] (editierbar) | Float | `30.0` | N/mm² | Charakteristische Betondruckfestigkeit (editierbar). |
+| `k_c` | k_c (kc_fcd = k_c * f_cd, nur einfaches Modell) | Float | `0.55` | – | Abminderungsbeiwert der effektiven Druckfeldfestigkeit. Nur das einfache Sandwichmodell verwendet `kc_fcd = k_c · f_cd`. |
 
 ## Stahl
 
@@ -75,7 +75,7 @@ Modell und Grenzzustand.
 |---|---|---|---|---|---|
 | `StahlNorm` | Stahl: Norm | Auswahl | `sia262` | – | `sia262`, `sia269`. |
 | `StahlSorte` | Stahl: Sorte | Auswahl | `B500B` | – | `B500B`. |
-| `fyd` | fyd [N/mm2] (editierbar) | Float | `435.0` | N/mm² | Bemessungswert der Stahlfliessgrenze (editierbar). |
+| `fyd` | f_yd [N/mm2] (editierbar) | Float | `435.0` | N/mm² | Bemessungswert der Stahlfliessgrenze (editierbar). |
 
 ## Optionen
 
@@ -111,9 +111,9 @@ alle Elemente der zugeordneten Named Selection (siehe
 | `ns_bereich` | Named Selection | Auswahl | – | – | Named Selection, für die die Zeile gilt. |
 | `t_beton_sorte` | Betonsorte | Auswahl | `C30/37` | – | Betonsorte der Region. |
 | `t_stahl_sorte` | Stahlsorte | Auswahl | `B500B` | – | Stahlsorte der Region. |
-| `t_fcd` | fcd [N/mm2] | Float | `20.0` | N/mm² | Bemessungswert Betondruckfestigkeit. |
-| `t_fck` | fck [N/mm2] | Float | `30.0` | N/mm² | Charakteristische Betondruckfestigkeit. |
-| `t_fyd` | fyd [N/mm2] | Float | `435.0` | N/mm² | Bemessungswert Stahlfliessgrenze. |
+| `t_fcd` | f_cd [N/mm2] | Float | `20.0` | N/mm² | Bemessungswert Betondruckfestigkeit. |
+| `t_fck` | f_ck [N/mm2] | Float | `30.0` | N/mm² | Charakteristische Betondruckfestigkeit. |
+| `t_fyd` | f_yd [N/mm2] | Float | `435.0` | N/mm² | Bemessungswert Stahlfliessgrenze. |
 | `t_h` | h [mm] | Float | `300.0` | mm | Plattendicke. |
 | `t_cu` | cu [mm] | Float | `30.0` | mm | Deckung unten. |
 | `t_co` | co [mm] | Float | `30.0` | mm | Deckung oben. |
@@ -122,12 +122,12 @@ alle Elemente der zugeordneten Named Selection (siehe
 | `t_d3` | d3 [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 3. |
 | `t_d4` | d4 [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 4. |
 | `t_alpha_u` | alpha unten [Grad] | Float | `0.0` | Grad | Scharwinkel α unten. |
-| `t_phi_u` | phi unten [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel φ unten. |
+| `t_psi_u` | psi unten [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel ψ unten. |
 | `t_alpha_o` | alpha oben [Grad] | Float | `0.0` | Grad | Scharwinkel α oben. |
-| `t_phi_o` | phi oben [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel φ oben. |
+| `t_psi_o` | psi oben [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel ψ oben. |
 | `t_k_c` | k_c | Float | `0.55` | – | Abminderungsbeiwert (einfaches Modell). |
-| `t_As_x` | a_sx Ist [mm2/mm] (Typ 4) | Float | `0.0` | mm²/mm | Ist-Bewehrung in x-Richtung. Nur für den Ermüdungsnachweis (GZ Typ 4). |
-| `t_As_y` | a_sy Ist [mm2/mm] (Typ 4) | Float | `0.0` | mm²/mm | Ist-Bewehrung in y-Richtung. Nur für den Ermüdungsnachweis (GZ Typ 4). |
+| `t_as_x` | a_sx Ist [mm2/mm] (Typ 4) | Float | `0.0` | mm²/mm | Ist-Bewehrung in x-Richtung. Nur für den Ermüdungsnachweis (GZ Typ 4). |
+| `t_as_y` | a_sy Ist [mm2/mm] (Typ 4) | Float | `0.0` | mm²/mm | Ist-Bewehrung in y-Richtung. Nur für den Ermüdungsnachweis (GZ Typ 4). |
 
 !!! note "Tabellenwerte haben Vorrang"
     Die Spaltenwerte der Bereiche-Tabelle überschreiben die globalen

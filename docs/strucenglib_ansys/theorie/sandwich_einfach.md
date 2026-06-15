@@ -86,7 +86,7 @@ Jeder Deckel wird anschliessend **separat** als Scheibenelement
 
 ### Membranbemessung des Deckels (orthogonale Bewehrung)
 
-Für orthogonale Bewehrung (\( \alpha = 0,\ \varphi = 90^\circ \)) und Fliessregime
+Für orthogonale Bewehrung (\( \alpha = 0,\ \psi = 90^\circ \)) und Fliessregime
 1 (beide Scharen fliessen auf Zug) gilt je Deckel \( j \):
 
 $$
@@ -167,12 +167,12 @@ prüfen — er hat Vorrang vor 2a und 2b.
 | **3** — zweiachsiger Druck | \( n_x^{j} + n_y^{j} \le 0 \) und \( n_x^{j}\,n_y^{j} \ge (n_{xy}^{j})^2 \) | keine Bewehrung; Betonnachweis \( (n_{xy}^{j})^2 \le (n_x^{j} + f_c t_j)(n_y^{j} + f_c t_j) \), \( n_x^{j}, n_y^{j} \ge -f_c t_j \) |
 
 !!! note "Schiefe Bewehrung"
-    Bei schief geführter Bewehrung (\( \alpha \ne 0 \) oder \( \varphi \ne 90^\circ \))
+    Bei schief geführter Bewehrung (\( \alpha \ne 0 \) oder \( \psi \ne 90^\circ \))
     werden die Deckelkräfte zuerst um \( \alpha \) gedreht und in die schiefen
     Komponenten \( n_\xi, n_\eta, n_{\xi\eta} \) (Schar 1 / Schar 2) transformiert;
-    die Bemessungs- und Fallgleichungen gelten dann mit \( /\sin\varphi \) und
-    \( k = \lvert \cos\varphi + \sin\varphi\,\cot\theta\rvert \) sinngemäss. Für
-    \( \varphi = 90^\circ \) gehen sie exakt in die orthogonale Form über. Die
+    die Bemessungs- und Fallgleichungen gelten dann mit \( /\sin\psi \) und
+    \( k = \lvert \cos\psi + \sin\psi\,\cot\theta\rvert \) sinngemäss. Für
+    \( \psi = 90^\circ \) gehen sie exakt in die orthogonale Form über. Die
     vollständige schiefe Formulierung ist beim
     [erweiterten Modell](sandwich_erweitert.md) ausgeführt.
 
