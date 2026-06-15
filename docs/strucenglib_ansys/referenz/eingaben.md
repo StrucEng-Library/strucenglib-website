@@ -25,7 +25,7 @@ Modell und Grenzzustand.
 | `Analysetyp` | Analysetyp | Auswahl | `Linear-elastisch` | `Linear-elastisch`, `NLFEM CMM-Usermat`. Die nachfolgenden Bemessungsfelder sind nur bei `Linear-elastisch` sichtbar. |
 | `Modell` | Fliessbedingung / Modell | Auswahl | `Einfaches Sandwichmodell` | `Einfaches Sandwichmodell`, `Erweitertes Sandwichmodell`, `Normalmomentenfliessbedingung`. |
 | `Grenzzustand` | Grenzzustand (global) | Auswahl | `Tragsicherheit (GZ Typ 2)` | `Tragsicherheit (GZ Typ 2)`, `Ermuedung (GZG Typ 4)`. Wird global pro Lauf gewählt (siehe [Grenzzustände](../anwendung/grenzzustaende.md)). |
-| `Querkraftverfahren` | Querkraftnachweis | Auswahl | `vereinfacht` | `vereinfacht`. |
+| `Querkraftverfahren` | Querkraftnachweis | Auswahl | `vereinfacht` | `vereinfacht`. Theorie: [Querkraftnachweis](../theorie/querkraft.md). |
 
 !!! note "Schreibweise des Grenzzustands"
     Die Option lautet in der Oberfläche wortwörtlich `Ermuedung (GZG Typ 4)`. In
