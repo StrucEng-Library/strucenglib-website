@@ -3,169 +3,216 @@
 ## Zweck & Grenzzustand
 
 Der Querkraftnachweis prüft im **Grenzzustand der Tragsicherheit (GZ Typ 2)**, ob
-der Kern eines Flächentragwerks die Hauptquerkraft ohne Querkraftbewehrung
-aufnehmen kann, und bemisst andernfalls die erforderliche Schubbewehrung. Er
-gehört zum erweiterten Sandwichmodell: Reisst der Kern, bildet sich ein geneigtes
-Betondruckfeld unter dem Winkel \( \theta_v \), das vertikale Querkraftbewehrung
-und Zusatz-Membrankräfte in den Deckeln erfordert. Die Anwendung führt den
-Nachweis über eine **Verfahrens-Registry** aus, in der das gewünschte Verfahren
-ausgewählt wird; alle Verfahren liefern dieselbe Ergebnis-Signatur. Zusätzlich
-zur reinen Ausnutzung der schubbewehrungsfreien Grenze (\( \eta_v \)) wird stets
-der Nachweis des geneigten Kern-Druckfelds (\( \eta_{kern} \)) geführt.
+ein Flächentragwerk die Hauptquerkraft ohne Querkraftbewehrung aufnehmen kann, und
+bemisst andernfalls die erforderliche Schubbewehrung. Massgebend ist der
+**normative Nachweis der Plattenquerkraft nach SIA 262** (Thoma, Plattenvorlesung
+Kap. 5.3, Gl. 5.7–5.14). Reisst der Kern, bildet sich ein geneigtes Betondruckfeld
+unter dem Winkel \( \theta_v \), das vertikale Querkraftbewehrung und
+Zusatz-Membrankräfte in den Deckeln erfordert (siehe
+[Erweitertes Sandwichmodell](sandwich_erweitert.md)). Zusätzlich zur Ausnutzung der
+schubbewehrungsfreien Grenze (\( \eta_v \)) wird stets der Nachweis des geneigten
+Kern-Druckfelds (\( \eta_{kern} \)) geführt.
 
 ## Annahmen & Gültigkeitsbereich
 
-- Querkraftbetrachtung nach dem Vorschlag von Marti anhand einer
-  Querschnittsbetrachtung des Kerns; einachsiges Druckfeld konstanter Neigung
-  \( \theta_v \).
-- Beide implementierten Verfahren (`vereinfacht`, `sia262`) gehen vom selben
-  Eingabesatz aus: Querkräfte \( v_x, v_y \), Geometrie und Material; intern wird
-  die Hauptquerkraft \( v_0 = \sqrt{v_x^2 + v_y^2} \) gebildet.
-- Die Druckfeldneigung muss im offenen Intervall \( 0 < \theta_v < \pi/2 \)
-  liegen (sonst Eingabefehler). Die Norm empfiehlt für das Druckfeld den Bereich
-  25–45°.
+- Normativer Nachweis nach dem Ansatz des kritischen Schubrisses (Muttoni); in
+  Platten wird der Nachweis auf die **Hauptquerkraft** \( v_0 \) und deren Richtung
+  \( \varphi_0 \) transformiert geführt.
+- Nachweisschnitt im Abstand \( d_v/2 \) vom Auflagerrand bzw. von der Einleitstelle
+  einer Einzellast; zusätzlich an Bewehrungsabstufungen.
+- Die Druckfeldneigung muss im offenen Intervall \( 0 < \theta_v < \pi/2 \) liegen
+  (sonst Eingabefehler); für die Querkraftbewehrung gilt \( 30^\circ \le \theta_{c3}
+  \le 45^\circ \).
 - Mechanisches Versagen setzt Flags (`flag_kernbruch`), bricht aber nicht ab;
   unsinnige oder unvollständige Eingaben werfen einen Fehler.
-- Es gilt das ebene Stahlbeton-Flächentragwerk konstanter Dicke; kleine
-  Verformungen; monotone, (quasi-)statische Belastung; ausreichende
-  Mindestbewehrung.
-- Der Nachweis des geneigten Kern-Druckfelds (\( \eta_{kern} \)) wird stets als
-  Kontrollgrösse berechnet — auch wenn der Kern als ungerissen eingestuft wird;
-  in diesem Fall ist er nur informativ.
+- Ebenes Stahlbeton-Flächentragwerk konstanter Dicke; kleine Verformungen; monotone,
+  (quasi-)statische Belastung; ausreichende Mindestbewehrung. Für \( h \ge 400 \) mm
+  ist allgemein eine konstruktive Mindestschubbewehrung vorzusehen.
+- Durchstanzen (konzentrierte Krafteinleitung) ist **nicht** Teil dieses Nachweises
+  (eigenes SIA-Kapitel).
 
 !!! note "Verfügbarkeit der Verfahren in der Oberfläche"
-    In der ANSYS-Oberfläche steht im Feld **Querkraftnachweis**
-    (`Querkraftverfahren`) derzeit ausschliesslich das Verfahren **`vereinfacht`**
-    zur Auswahl. Das SIA-262-basierte Verfahren (`sia262`) ist in der Bibliothek
-    bereits implementiert und liefert dieselbe Ergebnis-Signatur; es ist als
-    künftig wählbare Option vorgesehen, kann aber aktuell **nicht** über die
-    Oberfläche ausgewählt werden. Die folgende Theorie beschreibt beide Verfahren.
+    In der ANSYS-Oberfläche steht im Feld **Querkraftnachweis** (`Querkraftverfahren`)
+    derzeit ausschliesslich `vereinfacht` zur Auswahl. Das normkonforme Verfahren
+    `sia262` (Kap. 5.3) ist in der Bibliothek implementiert und als künftig wählbare
+    Option vorgesehen, aktuell aber **nicht** über die Oberfläche wählbar (siehe
+    Abschnitt *Umsetzungsstand*).
 
 !!! note "Notation"
-    \(x, y\) liegen in der Plattenmittelebene; **u** = unten, **o** = oben.
-    Einheiten: \(v\) [N/mm], \(f, \tau\) [N/mm²], \(a_{sz}\) [mm²/m²],
-    \( \rho_z \) [–], Längen [mm], Winkel [rad]. \( \theta_v \) ist die Neigung
-    des Kern-Druckfelds. Die durchgängige Konvention legt die
-    [Theorie-Übersicht](uebersicht.md) fest. Alle Symbole:
-    [Bezeichnungen](../referenz/bezeichnungen.md).
+    \(x, y\) liegen in der Plattenmittelebene; **u** = unten, **o** = oben; Index `d`
+    = Bemessungswert. \( \varphi_{0d} \) = Richtung der Hauptquerkraft;
+    \( \theta_v \) = Neigung des Kern-Druckfelds; \( \theta_{c3} \) = Druckfeldneigung
+    der Querkraftbewehrung. Einheiten: \(v\) [N/mm], \(m\) [Nmm/mm], \(f,\tau,\sigma\)
+    [N/mm²], \(a_{sz}\) [mm²/m²], \( \rho_z \) [–], Längen [mm], Winkel [rad]. Alle
+    Symbole: [Bezeichnungen](../referenz/bezeichnungen.md).
 
-## Gleichungen
+## Nachweisformat
 
-### Hauptquerkraft und nominelle Schubspannung
+Ohne Querkraftbewehrung (Gl. 5.7; SIA 262 Formel 35, Ziff. 4.3.3.2):
 
-$$ v_0 = \sqrt{v_x^2 + v_y^2}, \qquad \tau_0 = \frac{v_0}{d_v} $$
+$$ v_{Rd} = k_d\,\tau_{cd}\,d_v \ge v_d, \qquad d_v \le \frac{d_{sx} + d_{sy}}{2}. $$
 
-- \( v_0 \) — Hauptquerkraft [N/mm]; \( v_x, v_y \) — Querkräfte [N/mm]
-- \( \tau_0 \) — nominelle Schubspannung im Kern [N/mm²]
-- \( d_v \) — wirksamer Hebelarm bzw. statische Höhe [mm]
+In Platten wird der Nachweis auf die Hauptquerkraft transformiert geführt (Gl. 5.8):
 
-### Verfahren `vereinfacht`
+$$ v_{Rd}(\varphi_{0d}) = k_d(\varphi_{0d})\,\tau_{cd}\,d_v \ge v_{0d}. $$
 
-Der Kern bleibt ungerissen (keine Schubbewehrung), solange \( \tau_0 \) unter der
-Grenze bleibt **und** die Plattendicke unter 400 mm liegt. Die Anwendung verwendet
-als Grenzwert standardmässig
+- \( v_{Rd} \) — Querkraftwiderstand ohne Querkraftbewehrung [N/mm]
+- \( \tau_{cd} \) — Bemessungswert der Schubspannungsgrenze [N/mm²], Standard
+  \( \tau_{cd} = 0{,}3\,\sqrt{f_{ck}}/\gamma_c \) (mit \( \gamma_c = 1{,}5 \))
+- \( d_v \) — wirksame statische Höhe für die Querkraft [mm]; von der gestützten
+  Fläche bis zur mittleren Höhe der beiden Zugbewehrungslagen, \( d_v \le (d_{sx}+d_{sy})/2 \)
 
-$$ \tau \le \frac{\sqrt{f_{ck}}}{6}\ \,[\text{N/mm}^2] \qquad\text{und}\qquad h < 400\ \text{mm}. $$
+## Hauptquerkraft
 
-Erreicht \( \tau_0 \) die Grenze oder gilt \( h \ge 400 \) mm (und ist
-\( v_0 \ne 0 \)), reisst der Kern und es ist Schubbewehrung erforderlich:
+$$ v_{0d} = \sqrt{v_{xd}^2 + v_{yd}^2}, \qquad \varphi_{0d} = \arctan\!\frac{v_{yd}}{v_{xd}}. $$
 
-$$ \rho_z = \frac{v_0}{f_{yd}\,d_v\,\cot\theta_v}, \qquad a_{sz} = \rho_z \cdot 10^6. $$
+Senkrecht zur Richtung der Hauptquerkraft wird keine Querkraft abgetragen.
 
-- \( f_{ck} \) — charakteristische Betondruckfestigkeit [N/mm²]
-- \( \rho_z \) — geometrischer Schubbewehrungsgehalt [–]
-- \( a_{sz} \) — vertikale Schubbewehrung je m² Grundrissfläche [mm²/m²]
-- \( f_{yd} \) — Bemessungswert der Stahlfliessgrenze [N/mm²]
+## Verfahren `sia262` — Widerstand ohne Querkraftbewehrung (Gl. 5.9–5.12)
 
-Die Ausnutzung der schubbewehrungsfreien Grenze wird mit dem Bemessungswert
-\( \tau_{cd} = 0{,}3\,\sqrt{f_{ck}}/\gamma_c \) (mit \( \gamma_c = 1{,}5 \))
-gemessen:
+$$ k_d = \frac{1}{1 + \varepsilon_v\,d_v\,k_g\,\zeta} \qquad (\text{Gl. 5.9; SIA 262 Formel 36}) $$
 
-$$ \eta_v = \frac{\tau_0}{\tau_{cd}}. $$
+$$ k_g = \frac{48}{16 + D_{max}\,\min\!\bigl(1;\,(60/f_{ck})^2\bigr)} \qquad (\text{volle SIA-Form}) $$
 
-!!! note "Grenzwert vs. Ausnutzung"
-    Die Grenze für den Verzicht auf Schubbewehrung beträgt \( \sqrt{f_{ck}}/6
-    \approx 0{,}167\,\sqrt{f_{ck}} \). Der Ausnutzungsgrad \( \eta_v \) bezieht
-    sich dagegen auf \( \tau_{cd} \). \( \eta_v \) allein ist als
-    Versagensindikator nicht ausreichend, weil er das geneigte Druckfeld nicht
-    erfasst — dafür dient \( \eta_{kern} \) (siehe unten).
+$$ \zeta = \frac{1}{\sin^4\varphi_{0d} + \cos^4\varphi_{0d}} \qquad (\text{SIA 262 Ziff. 4.3.3.2.4}) $$
 
-### Verfahren `sia262`
+- \( k_d \) — Querkraftbeiwert [–] (\( \varepsilon_v \) dimensionslos, \( d_v \) in mm)
+- \( k_g \) — Grösstkornbeiwert [–]; für Normalfestbeton (\( f_{ck} \le 60 \)) wird der
+  min-Term = 1, also \( k_g = 48/(16 + D_{max}) \) (Skript Formel 37). \( D_{max} \) =
+  Grösstkorn [mm], Default 32.
+- \( \zeta \) — Richtungsabminderung [–]; \( \zeta = 1 \) bei \( \varphi_{0d}=0^\circ/90^\circ \),
+  max. \( \zeta = 2 \) bei \( 45^\circ \). Reduziert \( v_{Rd} \), wenn die
+  Hauptbewehrungsrichtungen stark von der Hauptquerkraftrichtung abweichen.
 
-Dieses Verfahren nach SIA 262 (2025) bestimmt den Querkraftwiderstand ohne
-Querkraftbewehrung über den Dehnungsbeiwert \( k_d \):
+### Bezugsdehnung \( \varepsilon_v \) (drei Fälle)
+
+**(a) Endauflager** (Gl. 5.10; SIA 262 Formel 38):
+
+$$ \varepsilon_v = \frac{f_{yd}}{E_s}\cdot\frac{m_{nd}(\varphi_{0d})}{m_{nRd}(\varphi_{0d})}, $$
+
+mit dem Moment bzw. Biegewiderstand in Hauptquerkraftrichtung
 
 $$
 \begin{aligned}
-v_{Rd} &= k_d\,\tau_{cd}\,d, &
-k_d &= \frac{1}{1 + \varepsilon_v\,d\,k_g}, \\[2pt]
-\varepsilon_v &= \frac{1{,}5\,f_{yd}}{E_s}, &
-k_g &= \frac{48}{16 + D_{max}\,\min\!\bigl(1;\,(60/f_{ck})^2\bigr)} \ge 1{,}2.
+m_{nd}  &= m_{xd}\cos^2\varphi_{0d} + m_{yd}\sin^2\varphi_{0d} + 2\,m_{xyd}\sin\varphi_{0d}\cos\varphi_{0d}, \\
+m_{nRd} &= m_{xRd}\cos^2\varphi_{0d} + m_{yRd}\sin^2\varphi_{0d}.
 \end{aligned}
 $$
 
-mit \( E_s = 200\,000 \) N/mm², \( D_{max} \) = Grösstkorn (Default 32 mm) und
-der statischen Höhe \( d = \min(h - d'_{u},\ h - d'_{o}) \).
+**(b) Einzellasten / Zwischenauflager** (Gl. 5.11; SIA 262 Formel 39):
 
-- \( v_{Rd} \) — Querkraftwiderstand ohne Schubbewehrung [N/mm]
-- \( k_d \) — Dehnungsbeiwert [–]; \( \varepsilon_v \) — Bezugsdehnung [–]
-- \( k_g \) — Grösstkornbeiwert [–] (untere Schranke 1,2)
-- \( d'_{u}, d'_{o} \) — Randabstand der Bewehrungsschwerpunkte [mm]
+$$ \varepsilon_v = 1{,}5\,\frac{f_{yd}}{E_s} $$
 
-Übersteigt die Hauptquerkraft den Widerstand (\( v_0 > v_{Rd} \)), wird mit dem
-Hebelarm \( z = 0{,}9\,d \) Schubbewehrung bemessen:
+(dort ist wegen Eigenspannungszuständen mit plastischen Deformationen zu rechnen).
 
-$$ \rho_z = \frac{v_0}{z\,f_{yd}\,\cot\theta_v}, \qquad a_{sz} = \rho_z \cdot 10^6, \qquad \eta_v = \frac{v_0}{v_{Rd}}. $$
+**(c) Mit Normalkraft** (Gl. 5.12; SIA 262 Ziff. 4.3.3.2.5):
 
-### Nachweis des geneigten Kern-Druckfelds
+$$ \varepsilon_v = \frac{f_{yd}}{E_s}\cdot\frac{m_{nd}(\varphi_{0d}) - m_{Dd}}{m_{nRd}(\varphi_{0d}) - m_{Dd}}, \qquad m_{Dd} = n_d\Bigl(\frac{h}{2}-\frac{d}{3}\Bigr) \approx n_d\,\frac{h}{6}. $$
 
-Unabhängig vom gewählten Verfahren wird der Bruch des geneigten Druckfelds im
-Kern geprüft (Analogie zum Trägersteg, SIA 262 Ziffer 4.3.3.4.6). Der
+\( n_d \) wirkt in Hauptquerkraftrichtung; eine Zugnormalkraft \( n_d^{(+)} \) ist zu
+berücksichtigen, eine Drucknormalkraft \( n_d^{(-)} \) darf (günstig wirkend)
+vernachlässigt werden. Bei Ansatz von Normalkräften sind Zwangsbeanspruchungen gemäss
+SIA 260 zu berücksichtigen. \( E_s \) = E-Modul Betonstahl.
+
+## Verfahren `sia262` — mit Querkraftbewehrung (Gl. 5.13/5.14)
+
+Reicht \( v_{Rd} \) nicht aus (\( v_{Rd} < v_{0d} \)), wird Querkraftbewehrung bemessen:
+
+$$ \rho_z = \frac{v_{0d}\,\tan\theta_{c3}}{d_v\,f_{yd}} \ge \rho_{z,min}, \qquad \rho_{z,min} \ge 0{,}001\,\sqrt{\frac{f_{ck}}{30}}\,\frac{500}{f_{yk}}, $$
+
+$$ v_{Rd,s} = \rho_z\,d_v\,f_{yd}\,\cot\theta_{c3} \ge v_{0d}, \qquad a_{sz} = \rho_z\cdot 10^6. $$
+
+Nachweis der Betondruckdiagonale (Gl. 5.14; SIA 262 Formel 45):
+
+$$ v_{Rd,c} = k_c\,f_{cd}\,d_v\,\sin\theta_{c3}\,\cos\theta_{c3}. $$
+
+- \( 30^\circ \le \theta_{c3} \le 45^\circ \), **gleicher** \( \theta_{c3} \) in Gl. 5.13 und 5.14
+- \( a_{sz} \) — vertikale Schubbewehrung je m² Grundrissfläche [mm²/m²]
+- \( f_{yk} \) — charakteristische Stahlfliessgrenze [N/mm²]; \( k_c \) — Beiwert Betondruckdiagonale
+
+## Nachweis des geneigten Kern-Druckfelds (Sandwichmodell)
+
+Unabhängig vom Verfahren wird der Bruch des geneigten Druckfelds im Kern geprüft. Der
 Querkraftwiderstand des Druckfelds je mm Breite beträgt
 
-$$ v_{Rd,c} = z\,k_{c,kern}\,f_{cd}\,\sin\theta_v\,\cos\theta_v, \qquad \eta_{kern} = \frac{v_0}{v_{Rd,c}}. $$
+$$ v_{Rd,kern} = d_v\,k_{c,kern}\,f_{cd}\,\sin\theta_v\,\cos\theta_v, \qquad \eta_{kern} = \frac{v_{0d}}{v_{Rd,kern}}. $$
 
-- \( z \) — Hebelarm des Druckfelds [mm] (\( = d_v \) bzw. \( 0{,}9\,d \))
 - \( k_{c,kern} \) — Abminderungsbeiwert des Kern-Druckfelds [–] (Default 0,55)
-- \( f_{cd} \) — Bemessungswert der Betondruckfestigkeit [N/mm²]
 
-Ist \( \eta_{kern} > 1 \), wird das Flag `flag_kernbruch` gesetzt: Das Druckfeld
-ist überlastet, eine reine Erhöhung der Schubbewehrung genügt nicht.
+Ist \( \eta_{kern} > 1 \), wird `flag_kernbruch` gesetzt: das Druckfeld ist überlastet,
+eine reine Erhöhung der Schubbewehrung genügt nicht. Die aus dem geneigten Kern-Druckfeld
+in die Deckel einzuleitenden **Zusatz-Membrankräfte** (\( \propto v_0\cot\theta_v \))
+sind im [Erweiterten Sandwichmodell](sandwich_erweitert.md) beschrieben.
+
+## Verfahren `vereinfacht` (Screening — nicht Kap. 5.3)
+
+!!! warning "Grobe Vorab-Abschätzung"
+    Das Verfahren `vereinfacht` ist **nicht** Teil von SIA 262 Kap. 5.3, sondern eine
+    grobe, konservative Faustregel zur schnellen Vorab-Einschätzung. Der normkonforme
+    Nachweis ist `sia262` (Gl. 5.7–5.14).
+
+Der Kern bleibt ungerissen (keine Schubbewehrung), solange die nominelle Schubspannung
+\( \tau_0 = v_0/d_v \) unter der Grenze bleibt **und** die Plattendicke unter 400 mm liegt:
+
+$$ \tau_0 \le \frac{\sqrt{f_{ck}}}{6}\ [\text{N/mm}^2] \quad\text{und}\quad h < 400\ \text{mm}. $$
+
+Andernfalls (und für \( v_0 \ne 0 \)) reisst der Kern; bemessen wird mit
+
+$$ \rho_z = \frac{v_0}{f_{yd}\,d_v\,\cot\theta_v}, \qquad a_{sz} = \rho_z\cdot 10^6, \qquad \eta_v = \frac{\tau_0}{\tau_{cd}}. $$
+
+## Mapping Gl. 5.7–5.14 → SIA 262
+
+| Skript | Inhalt | SIA 262 |
+|---|---|---|
+| Gl. 5.7 | \( v_{Rd}=k_d\,\tau_{cd}\,d_v \ge v_d \) | Formel 35 / Ziff. 4.3.3.2 |
+| Gl. 5.8 | Transformation auf Hauptquerkraft \( v_{0d} \) | Ziff. 4.3.6.2.1 (\(d_v\)) |
+| Gl. 5.9 | \( k_d = 1/(1+\varepsilon_v d_v k_g \zeta) \) | Formel 36 |
+| Gl. 5.9 | \( k_g = 48/(16+D_{max}) \) | Formel 37 |
+| Gl. 5.9 | \( \zeta = 1/(\sin^4+\cos^4) \) | Ziff. 4.3.3.2.4 |
+| Gl. 5.10 | \( \varepsilon_v = (f_{yd}/E_s)(m_{nd}/m_{nRd}) \) | Formel 38 |
+| Gl. 5.11 | \( \varepsilon_v = 1{,}5\,f_{yd}/E_s \) | Formel 39 |
+| Gl. 5.12 | \( \varepsilon_v \) mit \( m_{Dd} \) | Ziff. 4.3.3.2.5 |
+| Gl. 5.13 | \( \rho_z,\ v_{Rd,s} \) | Formel 43 / Ziff. 5.5.3.4 |
+| Gl. 5.14 | \( v_{Rd,c} \) (Druckdiagonale) | Formel 45 |
 
 ## Fallunterscheidungen
 
 | Verfahren | Schubbewehrung erforderlich, wenn | Hebelarm | \( \eta_v \) |
 |---|---|---|---|
+| `sia262` | \( v_{0d} > v_{Rd} \) (strikt) | \( d_v \) | \( v_{0d}/v_{Rd} \) |
 | `vereinfacht` | \( \tau_0 \ge \sqrt{f_{ck}}/6 \) **oder** \( h \ge 400 \) mm (und \( v_0 \ne 0 \)) | \( d_v \) | \( \tau_0/\tau_{cd} \) |
-| `sia262` | \( v_0 > v_{Rd} \) (strikt) | \( z = 0{,}9\,d \) | \( v_0/v_{Rd} \) |
 
-| Ergebnis je Verfahren | Bedingung | Konsequenz |
+| Ergebnis | Bedingung | Konsequenz |
 |---|---|---|
-| Kern ungerissen | Grenze nicht erreicht | \( \rho_z = 0 \), keine Schubbewehrung; \( \eta_{kern} \) informativ |
-| Kern gerissen | Grenze erreicht/überschritten | \( \rho_z, a_{sz} \) bemessen; `shearcrack = True` |
+| Kern ungerissen | Widerstand/Grenze nicht überschritten | \( \rho_z = 0 \), keine Schubbewehrung; \( \eta_{kern} \) informativ |
+| Kern gerissen | Widerstand/Grenze überschritten | \( \rho_z, a_{sz} \) bemessen; `shearcrack = True` |
 | Druckfeldbruch | \( \eta_{kern} > 1 \) | `flag_kernbruch = True`; Druckfeld überlastet |
 
-!!! note "Unterschiedliche Grenzbehandlung"
-    `vereinfacht` löst Schubbewehrung bereits am Erreichen der Grenze aus
-    (\( \tau_0 \ge \) Grenze, inklusiv); `sia262` erst bei echter
-    Überschreitung des Widerstands (\( v_0 > v_{Rd} \), strikt). Beide Verfahren
-    dividieren \( \rho_z \) durch \( \cot\theta_v \) — deshalb ist
-    \( \theta_v = 90^\circ \) (Division durch null) ausgeschlossen; gültig ist
-    \( 0 < \theta_v < \pi/2 \).
+!!! note "Umsetzungsstand (Norm-Treue)"
+    Die aktuelle Bibliotheks-Umsetzung von `sia262` weicht von Gl. 5.7–5.14 ab; die
+    Doku führt bewusst die Norm-Form (doc-leads-code). Stand:
+    (B1) Der Richtungsfaktor wird heute als `ε_v·Gsi` geführt — mathematisch äquivalent
+    zu Gl. 5.9 (`Gsi = ζ`); die Doku zeigt das explizite \( \zeta \).
+    (B2) `ε_v` nutzt heute nur Fall (b) \( 1{,}5\,f_{yd}/E_s \); die Fälle (a)/(c) sind
+    nachzuziehen.
+    Hebelarm: der Build rechnet teils mit \( z = 0{,}9\,d \) statt \( d_v \).
+    (B4) `sia262` ist noch nicht in der Oberfläche wählbar.
+    (B5) \( \theta_v \) ist heute fest 30° und soll frei wählbar werden.
+    Details: Spec `2026-06-15-querkraft-sia262-design.md` §6; Backlog **T1b**.
 
 ## Bezug zur Anwendung
 
 - Eingabefelder (Querkraftverfahren, Geometrie \( h \), Material \( f_{ck}/f_{cd}/f_{yd} \),
   Druckfeldneigung \( \theta_v \)): [Eingaben (Referenz)](../referenz/eingaben.md).
-- Ergebnisgrössen (`a_sz`, `rho_z`, `eta_v`, `eta_kern`, `flag_kernbruch`,
-  `eta_total`): [Ausgaben (Referenz)](../referenz/ausgaben.md).
-- Modellwahl (erweitertes Sandwichmodell) und Einordnung in den
-  Tragsicherheitsnachweis: [Grenzzustände](../anwendung/grenzzustaende.md).
+- Ergebnisgrössen (`a_sz`, `rho_z`, `eta_v`, `eta_kern`, `flag_kernbruch`, `eta_total`):
+  [Ausgaben (Referenz)](../referenz/ausgaben.md).
+- Zusatz-Deckelkräfte und Kern-Druckfeld im Modell:
+  [Erweitertes Sandwichmodell](sandwich_erweitert.md).
+- Modellwahl und Einordnung: [Grenzzustände](../anwendung/grenzzustaende.md).
 
 ## Quellen
 
-- [SIA 262 (2025)](literatur.md#sia262) — massgebende Quelle des
-  Querkraftwiderstands (\( v_{Rd},\, k_d,\, k_g,\, \varepsilon_v \)), der
-  Schubbewehrung und des geneigten Druckfeldnachweises im Kern.
-- [SIA 269/2 (2025)](literatur.md#sia269-2) — Querkraftnachweis bestehender
-  Tragwerke (Erhaltung, Betonbau) als ergänzende Grundlage.
+- **Thoma, *Bemessung von Stahlbetonplatten mit FEM* (HSLU), Kap. 5.3, Gl. 5.7–5.14** —
+  massgebende Quelle des normativen Querkraftnachweises.
+- [SIA 262 (2025)](literatur.md#sia262) — Formeln 35–39, 43, 45; Ziff. 4.3.3.2.x, 5.5.x.
+- [SIA 269/2 (2025)](literatur.md#sia269-2) — Querkraftnachweis bestehender Tragwerke.
