@@ -10,7 +10,7 @@ Bereich, sondern **global** für den gesamten Lauf gewählt
 
 Jede Zeile der Bereiche-Tabelle bezieht sich auf genau eine Named Selection und
 trägt die für diese Region gültigen Kennwerte: Beton- und Stahlsorte, `fcd`,
-`fck`, `fsd`, die Plattengeometrie (`h`, `cu`, `co`, `d1`–`d4`), die
+`fck`, `fyd`, die Plattengeometrie (`h`, `cu`, `co`, `d1`–`d4`), die
 Bewehrungswinkel sowie – für den Ermüdungsnachweis – die Ist-Bewehrung `a_sx`
 und `a_sy`. Beim Auswerten wird jedes Element der Named Selection zugeordnet, in
 der es liegt, und mit der zugehörigen Zeilenkonfiguration bemessen.

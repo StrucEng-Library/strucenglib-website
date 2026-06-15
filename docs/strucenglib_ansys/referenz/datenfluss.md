@@ -44,8 +44,8 @@ Bemessung liest die folgenden SMISC-Indizes:
 ## Vorzeichenkonvention
 
 - **Normalkräfte:** Zug ist positiv.
-- **Momente:** positive Momente erzeugen **Zug an der Elementunterseite** (`inf` /
-  bot) und Druck an der Oberseite (`sup` / top).
+- **Momente:** positive Momente erzeugen **Zug an der Elementunterseite** (`u` /
+  bot) und Druck an der Oberseite (`o` / top).
 - **Koordinatensystem:** Element-Koordinatensystem (lokal). Bei SHELL181 ohne ESYS
   entspricht es dem globalen Koordinatensystem.
 

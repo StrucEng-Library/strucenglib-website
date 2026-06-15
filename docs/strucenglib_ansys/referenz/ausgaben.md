@@ -6,11 +6,11 @@ Bemessungsmomente bzw. Widerstände sowie die Ermüdungsgrössen. Welche Grösse
 verfügbar sind, hängt vom gewählten **Modell** und **Grenzzustand** ab.
 
 !!! note "Vorzeichen und Konvention"
-    `inf` = unten (Elementunterseite), `sup` = oben. Zug ist positiv; positive
-    Momente erzeugen Zug an der Elementunterseite (inf). Schar 1 / Schar 2
+    `u` = unten (Elementunterseite), `o` = oben. Zug ist positiv; positive
+    Momente erzeugen Zug an der Elementunterseite (unten). Schar 1 / Schar 2
     bezeichnen bei schiefer Bewehrung die beiden Bewehrungsscharen
-    (`a_s1_*` / `a_s2_*`), bei orthogonaler Bewehrung die x- bzw. y-Richtung
-    (`a_sx_*` / `a_sy_*`).
+    (`a_sxu`/`a_sxo` bzw. `a_snu`/`a_sno`), bei orthogonaler Bewehrung die x- bzw.
+    y-Richtung (`a_sxu`/`a_sxo` bzw. `a_syu`/`a_syo`).
 
 !!! warning "Flags sind keine Programmfehler"
     Ein gesetztes Flag (`True`) bedeutet, dass eine **mechanische Grenze**
@@ -23,44 +23,45 @@ verfügbar sind, hängt vom gewählten **Modell** und **Grenzzustand** ab.
 
 | Grösse | Bedeutung | Einheit | Modell / Kontext |
 |---|---|---|---|
-| `a_sx_inf` | Erforderliche Bewehrung unten in x-Richtung (Schar 1). | mm²/mm | Alle Modelle (GZ Typ 2). |
-| `a_sy_inf` | Erforderliche Bewehrung unten in y-Richtung (Schar 2). | mm²/mm | Alle Modelle (GZ Typ 2). |
-| `a_sx_sup` | Erforderliche Bewehrung oben in x-Richtung (Schar 1). | mm²/mm | Alle Modelle (GZ Typ 2). |
-| `a_sy_sup` | Erforderliche Bewehrung oben in y-Richtung (Schar 2). | mm²/mm | Alle Modelle (GZ Typ 2). |
-| `a_s1_inf` / `a_s2_inf` | Schar-1- bzw. Schar-2-Bewehrung unten (kanonische Namen bei schiefer Bewehrung; orthogonal = `a_sx_inf` / `a_sy_inf`). | mm²/mm | Alle Modelle. |
-| `a_s1_sup` / `a_s2_sup` | Schar-1- bzw. Schar-2-Bewehrung oben (orthogonal = `a_sx_sup` / `a_sy_sup`). | mm²/mm | Alle Modelle. |
+| `a_sxu` | Erforderliche Bewehrung unten in x-Richtung (Schar 1). | mm²/mm | Alle Modelle (GZ Typ 2). |
+| `a_syu` | Erforderliche Bewehrung unten in y-Richtung (Schar 2). | mm²/mm | Alle Modelle (GZ Typ 2). |
+| `a_sxo` | Erforderliche Bewehrung oben in x-Richtung (Schar 1). | mm²/mm | Alle Modelle (GZ Typ 2). |
+| `a_syo` | Erforderliche Bewehrung oben in y-Richtung (Schar 2). | mm²/mm | Alle Modelle (GZ Typ 2). |
+| `a_sxu` / `a_snu` | Schar-1- bzw. Schar-2-Bewehrung unten (kanonische Namen bei schiefer Bewehrung; orthogonal = `a_sxu` / `a_syu`). | mm²/mm | Alle Modelle. |
+| `a_sxo` / `a_sno` | Schar-1- bzw. Schar-2-Bewehrung oben (orthogonal = `a_sxo` / `a_syo`). | mm²/mm | Alle Modelle. |
 | `a_sz` | Querkraft-/Schubbewehrung (vertikal). | mm²/m² | Nur erweitertes Sandwichmodell (aus dem Querkraftnachweis). |
 | `rho_z` | Geometrischer Schubbewehrungsgehalt (`a_sz = rho_z · 10⁶`). | – | Nur erweitertes Sandwichmodell. |
 
 !!! note "Bewehrungsschlüssel"
-    Die Bibliothek liefert sowohl die kanonischen Schar-Namen `a_s1_*` / `a_s2_*`
-    als auch die orthogonalen Aliase `a_sx_*` / `a_sy_*`. In der Oberfläche
-    (Feld *Ausgabe: Groesse*) stehen `a_sx_inf`, `a_sy_inf`, `a_sx_sup`,
-    `a_sy_sup`, `a_sz` und `status` zur Wahl.
+    Die Bibliothek liefert sowohl die kanonischen Schar-Namen `a_sxu`/`a_sxo`
+    (Schar 1) und `a_snu`/`a_sno` (Schar 2, schief) als auch die orthogonalen
+    Aliase `a_syu`/`a_syo` für Schar 2. In der Oberfläche
+    (Feld *Ausgabe: Groesse*) stehen `a_sxu`, `a_syu`, `a_sxo`,
+    `a_syo`, `a_sz` und `status` zur Wahl.
 
 ## Status und Flags
 
 | Grösse | Bedeutung (`True` =) | Einheit | Modell / Kontext |
 |---|---|---|---|
 | `status` | Bemessungsstatus (Sammelgrösse für den Konturplot). | – | Auswahl im Feld *Ausgabe: Groesse*. |
-| `flag_betonbruch_inf` | Betondrucknachweis im unteren Deckel verletzt. | bool | Einfaches & erweitertes Sandwichmodell. |
-| `flag_betonbruch_sup` | Betondrucknachweis im oberen Deckel verletzt. | bool | Einfaches & erweitertes Sandwichmodell. |
+| `flag_betonbruch_u` | Betondrucknachweis im unteren Deckel verletzt. | bool | Einfaches & erweitertes Sandwichmodell. |
+| `flag_betonbruch_o` | Betondrucknachweis im oberen Deckel verletzt. | bool | Einfaches & erweitertes Sandwichmodell. |
 | `flag_dickengrenze` | Drill-/Dickengrenze verletzt – Element zu dünn. | bool | Einfaches & erweitertes Sandwichmodell. |
 | `flag_querkraft` | Gültigkeitsgrenze Querkraft des einfachen Modells verletzt (τ₀ ≥ √f_ck/6 oder h ≥ 400 mm) – Modellwechsel/Schubbewehrung nötig. | bool | Nur einfaches Sandwichmodell. |
 | `flag_schubbewehrung` | Kern gerissen – Schubbewehrung wird bemessen, Zusatz-Deckelkräfte aktiv. | bool | Nur erweitertes Sandwichmodell. |
 | `flag_kernbruch` | Geneigtes Druckfeld im Kern überlastet (`eta_kern > 1`). | bool | Nur erweitertes Sandwichmodell. |
 | `eta_v` | Querkraftausnutzung der Grenze ohne Schubbewehrung. | – | Erweitertes Sandwichmodell. |
 | `eta_kern` | Ausnutzung des geneigten Druckfelds im Kern. | – | Erweitertes Sandwichmodell. |
-| `eta_c_inf` / `eta_c_sup` | Betonausnutzung im unteren / oberen Deckel. | – | Erweitertes Sandwichmodell. |
-| `eta_total` | `max(eta_v, eta_c_inf, eta_c_sup)`. | – | Erweitertes Sandwichmodell. |
-| `n_c3_inf` / `n_c3_sup` | Betonhauptdruckkraft je Deckel (negativ = Druck). | N/mm | Einfaches Sandwichmodell. |
+| `eta_c_u` / `eta_c_o` | Betonausnutzung im unteren / oberen Deckel. | – | Erweitertes Sandwichmodell. |
+| `eta_total` | `max(eta_v, eta_c_u, eta_c_o)`. | – | Erweitertes Sandwichmodell. |
+| `n_c3_u` / `n_c3_o` | Betonhauptdruckkraft je Deckel (negativ = Druck). | N/mm | Einfaches Sandwichmodell. |
 | `tau_0` | Nominelle Schubspannung im Kern. | N/mm² | Einfaches Sandwichmodell. |
-| `fall_inf` / `fall_sup` | Bemessungsfall je Deckel (Fallklassifikation). | – | Einfaches & erweitertes Sandwichmodell. |
+| `fall_u` / `fall_o` | Bemessungsfall je Deckel (Fallklassifikation). | – | Einfaches & erweitertes Sandwichmodell. |
 | `x_d_1` … `x_d_4` | Bezogene Druckzonenhöhe x/d je Lage 1–4. | – | Nur Normalmomentenfliessbedingung. |
-| `flag_xd_1` … `flag_xd_4` | Duktilitätsgrenze x/d > 0,35·435/f_sd der Lage überschritten. | bool | Nur Normalmomentenfliessbedingung. |
+| `flag_xd_1` … `flag_xd_4` | Duktilitätsgrenze x/d > 0,35·435/f_yd der Lage überschritten. | bool | Nur Normalmomentenfliessbedingung. |
 | `flag_m_exzess` | Momentenüberschreitung in einer Lage (m > f_cd·d_L²/2). | bool | Nur Normalmomentenfliessbedingung. |
-| `k_inf_act` / `k_sup_act` | Tatsächlich verwendeter Koeffizient k unten / oben (0 = keine Bewehrung dieser Seite). | – | Nur Normalmomentenfliessbedingung. |
-| `k_inf` / `k_sup` | Verwendeter Drillkoeffizient je Deckel. | – | Erweitertes Sandwichmodell. |
+| `k_u_act` / `k_o_act` | Tatsächlich verwendeter Koeffizient k unten / oben (0 = keine Bewehrung dieser Seite). | – | Nur Normalmomentenfliessbedingung. |
+| `k_u` / `k_o` | Verwendeter Drillkoeffizient je Deckel. | – | Erweitertes Sandwichmodell. |
 
 ## Bemessungsmomente / Widerstände (Plots)
 
@@ -69,8 +70,8 @@ verfügbar sind, hängt vom gewählten **Modell** und **Grenzzustand** ab.
 | `bm_xd` | Bemessungsmoment in x-Richtung (Moment der Deckelkräfte um die Mittelebene). | Nmm/mm | Einfaches & erweitertes Sandwichmodell. |
 | `bm_yd` | Bemessungsmoment in y-Richtung. | Nmm/mm | Einfaches & erweitertes Sandwichmodell. |
 | `bm_xyd` | Drillmoment-Anteil der Deckelkräfte. | Nmm/mm | Einfaches & erweitertes Sandwichmodell. |
-| `m_wd1_inf` / `m_wd2_inf` | Erforderlicher Biegewiderstand unten, Schar 1 / Schar 2. | Nmm/mm | Nur Normalmomentenfliessbedingung. |
-| `m_wd1_sup` / `m_wd2_sup` | Erforderlicher Biegewiderstand oben, Schar 1 / Schar 2. | Nmm/mm | Nur Normalmomentenfliessbedingung. |
+| `m_wd1_u` / `m_wd2_u` | Erforderlicher Biegewiderstand unten, Schar 1 / Schar 2. | Nmm/mm | Nur Normalmomentenfliessbedingung. |
+| `m_wd1_o` / `m_wd2_o` | Erforderlicher Biegewiderstand oben, Schar 1 / Schar 2. | Nmm/mm | Nur Normalmomentenfliessbedingung. |
 
 ## Ermüdung (GZ Typ 4)
 

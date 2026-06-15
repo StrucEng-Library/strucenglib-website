@@ -37,8 +37,8 @@ Modell und Grenzzustand.
 | Feld | Caption (UI) | Typ | Default | Einheit | Bedeutung |
 |---|---|---|---|---|---|
 | `h` | Plattendicke h [mm] | Float | `300.0` | mm | Plattendicke. |
-| `cu` | Deckung unten cu [mm] | Float | `30.0` | mm | Betondeckung unten (inf). |
-| `co` | Deckung oben co [mm] | Float | `30.0` | mm | Betondeckung oben (sup). |
+| `cu` | Deckung unten cu [mm] | Float | `30.0` | mm | Betondeckung unten (unten). |
+| `co` | Deckung oben co [mm] | Float | `30.0` | mm | Betondeckung oben (oben). |
 | `d1` | Stabdurchmesser Lage 1 (unten) [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 1 (unten, aussen). |
 | `d2` | Stabdurchmesser Lage 2 (unten) [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 2 (unten, innen). |
 | `d3` | Stabdurchmesser Lage 3 (oben) [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 3 (oben, innen). |
@@ -48,10 +48,10 @@ Modell und Grenzzustand.
 
 | Feld | Caption (UI) | Typ | Default | Einheit | Bedeutung |
 |---|---|---|---|---|---|
-| `alpha_inf` | Scharwinkel alpha unten [Grad] | Float | `0.0` | Grad | Scharwinkel α der 1. Bewehrungslage unten zur lokalen x-Achse. |
-| `phi_inf` | Scharzwischenwinkel phi unten [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel φ unten (Winkel zwischen Schar 1 und Schar 2). |
-| `alpha_sup` | Scharwinkel alpha oben [Grad] | Float | `0.0` | Grad | Scharwinkel α der 1. Bewehrungslage oben. |
-| `phi_sup` | Scharzwischenwinkel phi oben [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel φ oben. |
+| `alpha_u` | Scharwinkel alpha unten [Grad] | Float | `0.0` | Grad | Scharwinkel α der 1. Bewehrungslage unten zur lokalen x-Achse. |
+| `phi_u` | Scharzwischenwinkel phi unten [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel φ unten (Winkel zwischen Schar 1 und Schar 2). |
+| `alpha_o` | Scharwinkel alpha oben [Grad] | Float | `0.0` | Grad | Scharwinkel α der 1. Bewehrungslage oben. |
+| `phi_o` | Scharzwischenwinkel phi oben [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel φ oben. |
 
 !!! note "Bedeutung von α und φ"
     `alpha` ist der **Scharwinkel der 1. Lage** (Richtung von Schar 1 gegenüber der
@@ -75,14 +75,14 @@ Modell und Grenzzustand.
 |---|---|---|---|---|---|
 | `StahlNorm` | Stahl: Norm | Auswahl | `sia262` | – | `sia262`, `sia269`. |
 | `StahlSorte` | Stahl: Sorte | Auswahl | `B500B` | – | `B500B`. |
-| `fsd` | fsd [N/mm2] (editierbar) | Float | `435.0` | N/mm² | Bemessungswert der Stahlfliessgrenze (editierbar). |
+| `fyd` | fyd [N/mm2] (editierbar) | Float | `435.0` | N/mm² | Bemessungswert der Stahlfliessgrenze (editierbar). |
 
 ## Optionen
 
 | Feld | Caption (UI) | Typ | Default | Bedeutung / Optionen |
 |---|---|---|---|---|
 | `Mindestbewehrung` | Mindestbewehrung (erw. Modell) | Auswahl | `Nein` | `Nein`, `Ja`. Wirkt nur im erweiterten Sandwichmodell. |
-| `AusgabeGroesse` | Ausgabe: Groesse | Auswahl | `a_sx_inf` | `a_sx_inf`, `a_sy_inf`, `a_sx_sup`, `a_sy_sup`, `a_sz`, `status`. Bestimmt die im Konturplot dargestellte Grösse (Tragsicherheit). |
+| `AusgabeGroesse` | Ausgabe: Groesse | Auswahl | `a_sxu` | `a_sxu`, `a_syu`, `a_sxo`, `a_syo`, `a_sz`, `status`. Bestimmt die im Konturplot dargestellte Grösse (Tragsicherheit). |
 | `AusgabeEinheit` | Ausgabe: Einheit | Auswahl | `cm2_m` | `cm2_m`, `mm2_m`, `mm2_mm` (siehe [Datenfluss & Einheiten](datenfluss.md)). |
 
 ## Ermüdung (GZ Typ 4)
@@ -113,7 +113,7 @@ alle Elemente der zugeordneten Named Selection (siehe
 | `t_stahl_sorte` | Stahlsorte | Auswahl | `B500B` | – | Stahlsorte der Region. |
 | `t_fcd` | fcd [N/mm2] | Float | `20.0` | N/mm² | Bemessungswert Betondruckfestigkeit. |
 | `t_fck` | fck [N/mm2] | Float | `30.0` | N/mm² | Charakteristische Betondruckfestigkeit. |
-| `t_fsd` | fsd [N/mm2] | Float | `435.0` | N/mm² | Bemessungswert Stahlfliessgrenze. |
+| `t_fyd` | fyd [N/mm2] | Float | `435.0` | N/mm² | Bemessungswert Stahlfliessgrenze. |
 | `t_h` | h [mm] | Float | `300.0` | mm | Plattendicke. |
 | `t_cu` | cu [mm] | Float | `30.0` | mm | Deckung unten. |
 | `t_co` | co [mm] | Float | `30.0` | mm | Deckung oben. |
@@ -121,10 +121,10 @@ alle Elemente der zugeordneten Named Selection (siehe
 | `t_d2` | d2 [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 2. |
 | `t_d3` | d3 [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 3. |
 | `t_d4` | d4 [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 4. |
-| `t_alpha_inf` | alpha unten [Grad] | Float | `0.0` | Grad | Scharwinkel α unten. |
-| `t_phi_inf` | phi unten [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel φ unten. |
-| `t_alpha_sup` | alpha oben [Grad] | Float | `0.0` | Grad | Scharwinkel α oben. |
-| `t_phi_sup` | phi oben [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel φ oben. |
+| `t_alpha_u` | alpha unten [Grad] | Float | `0.0` | Grad | Scharwinkel α unten. |
+| `t_phi_u` | phi unten [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel φ unten. |
+| `t_alpha_o` | alpha oben [Grad] | Float | `0.0` | Grad | Scharwinkel α oben. |
+| `t_phi_o` | phi oben [Grad] | Float | `90.0` | Grad | Scharzwischenwinkel φ oben. |
 | `t_k_c` | k_c | Float | `0.55` | – | Abminderungsbeiwert (einfaches Modell). |
 | `t_As_x` | a_sx Ist [mm2/mm] (Typ 4) | Float | `0.0` | mm²/mm | Ist-Bewehrung in x-Richtung. Nur für den Ermüdungsnachweis (GZ Typ 4). |
 | `t_As_y` | a_sy Ist [mm2/mm] (Typ 4) | Float | `0.0` | mm²/mm | Ist-Bewehrung in y-Richtung. Nur für den Ermüdungsnachweis (GZ Typ 4). |

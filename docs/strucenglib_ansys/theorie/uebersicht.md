@@ -8,14 +8,14 @@ Modellseiten; diese verweisen ihrerseits auf das [Literaturverzeichnis](literatu
 ## Koordinaten und Indizes
 
 - **x, y** liegen in der Plattenmittelebene; **z** steht normal dazu.
-- **inf** = unten (bottom, Seite +z), **sup** = oben (top, Seite −z).
+- **u** = unten (bottom, Seite +z), **o** = oben (top, Seite −z).
 - Winkel in der Plattenebene werden von der lokalen x-Achse zur y-Achse hin
   positiv gemessen.
 
 ## Vorzeichenkonvention
 
 - **Zug positiv** (Membrankräfte und Stahlspannungen positiv bei Zug).
-- **Momente positiv = Zug an der Unterseite (inf).**
+- **Momente positiv = Zug an der Unterseite (unten).**
 
 !!! note "Ausnahme im elastischen Querschnittsnachweis"
     Im Querschnittsnachweis Zustand II (Normalmomente, elastischer Pfad) wird für
@@ -64,7 +64,7 @@ Gebrauchstauglichkeit).
 | Biege-/Drillmomente | m_x, m_y, m_xy | Biegemomente (x, y) und Drillmoment je Laufmeter [Nmm/mm] |
 | Querkräfte | v_x, v_y | Plattenquerkräfte in x- bzw. y-Richtung je Laufmeter [N/mm] |
 | Hebelarm | d_v | innerer Hebelarm der Querkraftübertragung [mm] |
-| Plattenseiten | inf / sup | unten (bottom) / oben (top) |
+| Plattenseiten | u / o | unten (bottom) / oben (top) |
 | Scharwinkel | α | Winkel der 1. Bewehrungsschar zur lokalen x-Achse [rad] |
 | Scharzwischenwinkel | φ | Winkel zwischen 1. und 2. Bewehrungsschar (Schar 2 unter α + φ) [rad] |
 | Bewehrungsquerschnitt | a_s | erforderlicher Bewehrungsquerschnitt je Laufmeter [mm²/mm] |
@@ -73,7 +73,7 @@ Gebrauchstauglichkeit).
 | Spannungsschwingbreite | Δσ_s | Schwingbreite der Stahlspannung (Ermüdung) [N/mm²] |
 | Abminderungsbeiwert Beton | k_c | Beiwert der effektiven Betondruckfestigkeit [-] |
 | Betonfestigkeiten | fcd, fck | Bemessungs- bzw. charakteristische Betondruckfestigkeit [N/mm²] |
-| Stahlfestigkeit | fsd | Bemessungswert der Stahlfliessgrenze [N/mm²] |
+| Stahlfestigkeit | fyd | Bemessungswert der Stahlfliessgrenze [N/mm²] |
 | Zustand II | — | gerissener Querschnitts-/Scheibenzustand (Betonzug vernachlässigt) |
 | CMM | — | Cracked Membrane Model (gerissenes Membranmodell, [Kaufmann 1998](literatur.md#kaufmann1998)) |
 

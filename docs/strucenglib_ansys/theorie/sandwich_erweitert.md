@@ -30,16 +30,17 @@ einfachen Modells liegen.
 - Querkräfte vereinfachend über eine Querschnittsbetrachtung; bei kleiner
   Querkraft (Kern ungerissen) keine Schubbewehrung, darüber Druckfeld im Kern
   unter \( \theta_v \) mit Schubbewehrung und Zusatz-Deckelkräften.
-- Begrenzung der Deckeldicken: \( t_{sup} + t_{inf} \le h \).
+- Begrenzung der Deckeldicken: \( t_{o} + t_{u} \le h \).
 - Ebenes Flächentragwerk konstanter Dicke; kleine Verformungen; monotone,
   (quasi-)statische Belastung; ausreichende Mindestbewehrung.
 
 !!! note "Notation"
-    \(x, y\) liegen in der Plattenmittelebene; **inf** = unten, **sup** = oben.
-    **Zug positiv**; Momente positiv = Zug an der Unterseite (inf). Einheiten:
+    \(x, y\) liegen in der Plattenmittelebene; **u** = unten, **o** = oben.
+    **Zug positiv**; Momente positiv = Zug an der Unterseite (unten). Einheiten:
     \(n\) [N/mm], \(m\) [Nmm/mm], \(v\) [N/mm], \(f, \sigma\) [N/mm²],
     \(a_s\) [mm²/mm], \(a_{sz}\) [mm²/m²], Längen [mm], Winkel [rad]. Die
     durchgängige Konvention legt die [Theorie-Übersicht](uebersicht.md) fest.
+    Alle Symbole: [Bezeichnungen](../referenz/bezeichnungen.md).
 
 ## Gleichungen
 
@@ -49,13 +50,13 @@ Die Deckeldicken werden zunächst aus dem Randabstand des
 Bewehrungsschwerpunkts geschätzt und im Lauf der Druckzoneniteration ggf.
 vergrössert:
 
-$$ t_{inf,\,\text{start}} = 2\,d'_{inf}, \qquad t_{sup,\,\text{start}} = 2\,d'_{sup} $$
+$$ t_{u,\,\text{start}} = 2\,d'_{u}, \qquad t_{o,\,\text{start}} = 2\,d'_{o} $$
 
-$$ d_v = h - \frac{t_{inf}}{2} - \frac{t_{sup}}{2} $$
+$$ d_v = h - \frac{t_{u}}{2} - \frac{t_{o}}{2} $$
 
 - \( d'_j \) — Randabstand des Schwerpunkts beider Bewehrungslagen des Deckels
   \(j\) [mm]
-- \( t_{inf}, t_{sup} \) — Deckeldicken [mm]
+- \( t_{u}, t_{o} \) — Deckeldicken [mm]
 - \( d_v \) — innerer Hebelarm [mm]; wird nach jeder Dickenänderung neu berechnet
 
 ### Deckelkräfte und Querkraft-Zusatz-Deckelkräfte
@@ -65,15 +66,15 @@ aufgeteilt:
 
 $$
 \begin{aligned}
-n_x^{inf}  &= \frac{n_x}{2}  + \frac{m_x}{d_v},   & n_x^{sup}  &= \frac{n_x}{2}  - \frac{m_x}{d_v}, \\
-n_y^{inf}  &= \frac{n_y}{2}  + \frac{m_y}{d_v},   & n_y^{sup}  &= \frac{n_y}{2}  - \frac{m_y}{d_v}, \\
-n_{xy}^{inf} &= \frac{n_{xy}}{2} + \frac{m_{xy}}{d_v}, & n_{xy}^{sup} &= \frac{n_{xy}}{2} - \frac{m_{xy}}{d_v}.
+n_x^{u}  &= \frac{n_x}{2}  + \frac{m_x}{d_v},   & n_x^{o}  &= \frac{n_x}{2}  - \frac{m_x}{d_v}, \\
+n_y^{u}  &= \frac{n_y}{2}  + \frac{m_y}{d_v},   & n_y^{o}  &= \frac{n_y}{2}  - \frac{m_y}{d_v}, \\
+n_{xy}^{u} &= \frac{n_{xy}}{2} + \frac{m_{xy}}{d_v}, & n_{xy}^{o} &= \frac{n_{xy}}{2} - \frac{m_{xy}}{d_v}.
 \end{aligned}
 $$
 
 Ist der Kern gerissen, erfordert das geneigte Druckfeld (Neigung \( \theta_v \))
 zusätzliche Membrankräfte in Hauptquerkraftrichtung. Diese werden **hälftig**
-beiden Deckeln zugeschlagen (\( j \in \{inf, sup\} \), gleiches Vorzeichen):
+beiden Deckeln zugeschlagen (\( j \in \{u, o\} \), gleiches Vorzeichen):
 
 $$
 \begin{aligned}
@@ -109,8 +110,8 @@ Damit lauten die Bemessungsgleichungen (Fliessregime 1) je Deckel:
 
 $$
 \begin{aligned}
-\rho_1 \cdot f_{sd} &\ge \frac{\sigma_\xi  + k\,\lvert \tau_{\xi\eta}\rvert}{\sin\psi}, \\
-\rho_2 \cdot f_{sd} &\ge \frac{\sigma_\eta + \tfrac{1}{k}\,\lvert \tau_{\xi\eta}\rvert}{\sin\psi},
+\rho_1 \cdot f_{yd} &\ge \frac{\sigma_\xi  + k\,\lvert \tau_{\xi\eta}\rvert}{\sin\psi}, \\
+\rho_2 \cdot f_{yd} &\ge \frac{\sigma_\eta + \tfrac{1}{k}\,\lvert \tau_{\xi\eta}\rvert}{\sin\psi},
 \end{aligned}
 \qquad k = \lvert \cos\psi + \sin\psi\,\cot\theta\rvert,\ \ 0{,}5 \le k \le 2.
 $$
@@ -130,7 +131,7 @@ orthogonale Form des [einfachen Modells](sandwich_einfach.md) über
 Die Betondruckspannung im Deckel (Spurform mit den tatsächlich fliessenden
 Bewehrungen) darf die effektive Druckfestigkeit nicht überschreiten:
 
-$$ -\sigma_{c3} = (\rho_1 + \rho_2)\,f_{sd} - (\sigma_{x'} + \sigma_{y'}) \;\le\; f_c $$
+$$ -\sigma_{c3} = (\rho_1 + \rho_2)\,f_{yd} - (\sigma_{x'} + \sigma_{y'}) \;\le\; f_c $$
 
 Die **effektive Druckfestigkeit** folgt aus dem Norm-Bemessungswert:
 
@@ -156,7 +157,7 @@ $$
 Bei aktivierter Mindestbewehrung gilt je Schar und Deckel eine Untergrenze, die
 sich aus der Rissbeanspruchung des Deckels ableitet:
 
-$$ \rho_{min} = \frac{f_{ctm}}{f_{sd}}, \qquad a_{s,\,min}^{j} = \rho_{min}\cdot 2\,d'_j $$
+$$ \rho_{min} = \frac{f_{ctm}}{f_{yd}}, \qquad a_{s,\,min}^{j} = \rho_{min}\cdot 2\,d'_j $$
 
 Die Bezugsdicke ist die Start-/Mindestdeckeldicke \( 2\,d'_j \) (nicht die
 iterierte Dicke). Die Schar-Bewehrung wird auf diesen Wert angehoben:
@@ -210,7 +211,7 @@ entspricht der internen Zählung; in Klammern der gleichbedeutende Fall des
 - Eingabefelder (Geometrie, Scharwinkel, Material, Option *Mindestbewehrung*,
   Querkraftverfahren): [Eingaben (Referenz)](../referenz/eingaben.md).
 - Ergebnisgrössen — zusätzlich zum einfachen Modell hier auch \( a_{sz} \) und
-  \( \rho_z \) (Schubbewehrung), \( \eta_v, \eta_{kern}, \eta_{c}^{inf/sup},
+  \( \rho_z \) (Schubbewehrung), \( \eta_v, \eta_{kern}, \eta_{c}^{u/o},
   \eta_{total} \), `flag_schubbewehrung`, `flag_kernbruch`:
   [Ausgaben (Referenz)](../referenz/ausgaben.md).
 - Querkraftnachweis (Verfahren, Grenzwerte, \( \rho_z \), Zusatzkräfte):

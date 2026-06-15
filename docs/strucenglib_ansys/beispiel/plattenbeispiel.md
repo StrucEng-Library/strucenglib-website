@@ -26,7 +26,7 @@ fest.
       die Tragsicherheit, Gebrauchslasten für den GZG, Ober-/Unterlast für die
       Ermüdung.
     - **Beton** — Betonsorte (z. B. C30/37) bzw. *f_ck*, *f_cd*.
-    - **Stahl** — Stahlsorte (z. B. B500B) bzw. *f_sd*; Stabdurchmesser und
+    - **Stahl** — Stahlsorte (z. B. B500B) bzw. *f_yd*; Stabdurchmesser und
       Deckung *c_u* / *c_o*.
 
 Beispielhafte Tabellenstruktur (Platzhalterwerte ersetzen):
@@ -136,8 +136,8 @@ Eingabe-Zusammenfassung (Platzhalterwerte ersetzen):
 | Modell | `Modell` | … (z. B. Einfaches Sandwichmodell) |
 | Plattendicke | `h` | … mm |
 | Beton | `BetonSorte` / `fcd` | … / … N/mm² |
-| Stahl | `StahlSorte` / `fsd` | … / … N/mm² |
-| Ausgabegrösse | `AusgabeGroesse` | … (z. B. `a_sx_inf`) |
+| Stahl | `StahlSorte` / `fyd` | … / … N/mm² |
+| Ausgabegrösse | `AusgabeGroesse` | … (z. B. `a_sxu`) |
 | Ausgabeeinheit | `AusgabeEinheit` | … (z. B. `mm2_m`) |
 
 !!! note "Screenshot folgt"
@@ -165,7 +165,7 @@ Eingabe-Zusammenfassung (Platzhalterwerte ersetzen):
 | Modell | `Modell` | … |
 | Ist-Bewehrung x / y | `t_As_x` / `t_As_y` | … / … mm²/mm |
 | Beton | `fck` | … N/mm² |
-| Stahl | `fsd` | … N/mm² |
+| Stahl | `fyd` | … N/mm² |
 
 !!! note "Screenshot folgt"
     Resultat-Kontur der elastischen Spannungen (GZG).

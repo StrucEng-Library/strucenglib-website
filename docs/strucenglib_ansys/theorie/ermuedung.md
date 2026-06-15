@@ -65,7 +65,7 @@ $$
 Die elastische CMM arbeitet in Deckel-Membranspannungen und Bewehrungsgraden.
 Diese folgen aus der **geometrischen** (lastunabhängigen) Deckeldicke des einfachen
 Sandwichmodells, \( t = 2\,d' \), und dem Hebelarm
-\( d_v = h - d'_{inf} - d'_{sup} \). Je Lastzustand \( z \) werden die Deckelkräfte
+\( d_v = h - d'_{u} - d'_{o} \). Je Lastzustand \( z \) werden die Deckelkräfte
 aus der Statik gebildet (vgl. [Einfaches Sandwichmodell](sandwich_einfach.md)) und
 in Membranspannungen umgerechnet:
 

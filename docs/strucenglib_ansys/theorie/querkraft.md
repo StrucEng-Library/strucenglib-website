@@ -42,11 +42,12 @@ der Nachweis des geneigten Kern-Druckfelds (\( \eta_{kern} \)) geführt.
     Oberfläche ausgewählt werden. Die folgende Theorie beschreibt beide Verfahren.
 
 !!! note "Notation"
-    \(x, y\) liegen in der Plattenmittelebene; **inf** = unten, **sup** = oben.
+    \(x, y\) liegen in der Plattenmittelebene; **u** = unten, **o** = oben.
     Einheiten: \(v\) [N/mm], \(f, \tau\) [N/mm²], \(a_{sz}\) [mm²/m²],
     \( \rho_z \) [–], Längen [mm], Winkel [rad]. \( \theta_v \) ist die Neigung
     des Kern-Druckfelds. Die durchgängige Konvention legt die
-    [Theorie-Übersicht](uebersicht.md) fest.
+    [Theorie-Übersicht](uebersicht.md) fest. Alle Symbole:
+    [Bezeichnungen](../referenz/bezeichnungen.md).
 
 ## Gleichungen
 
@@ -69,12 +70,12 @@ $$ \tau \le \frac{\sqrt{f_{ck}}}{6}\ \,[\text{N/mm}^2] \qquad\text{und}\qquad h 
 Erreicht \( \tau_0 \) die Grenze oder gilt \( h \ge 400 \) mm (und ist
 \( v_0 \ne 0 \)), reisst der Kern und es ist Schubbewehrung erforderlich:
 
-$$ \rho_z = \frac{v_0}{f_{sd}\,d_v\,\cot\theta_v}, \qquad a_{sz} = \rho_z \cdot 10^6. $$
+$$ \rho_z = \frac{v_0}{f_{yd}\,d_v\,\cot\theta_v}, \qquad a_{sz} = \rho_z \cdot 10^6. $$
 
 - \( f_{ck} \) — charakteristische Betondruckfestigkeit [N/mm²]
 - \( \rho_z \) — geometrischer Schubbewehrungsgehalt [–]
 - \( a_{sz} \) — vertikale Schubbewehrung je m² Grundrissfläche [mm²/m²]
-- \( f_{sd} \) — Bemessungswert der Stahlfliessgrenze [N/mm²]
+- \( f_{yd} \) — Bemessungswert der Stahlfliessgrenze [N/mm²]
 
 Die Ausnutzung der schubbewehrungsfreien Grenze wird mit dem Bemessungswert
 \( \tau_{cd} = 0{,}3\,\sqrt{f_{ck}}/\gamma_c \) (mit \( \gamma_c = 1{,}5 \))
@@ -98,23 +99,23 @@ $$
 \begin{aligned}
 v_{Rd} &= k_d\,\tau_{cd}\,d, &
 k_d &= \frac{1}{1 + \varepsilon_v\,d\,k_g}, \\[2pt]
-\varepsilon_v &= \frac{1{,}5\,f_{sd}}{E_s}, &
+\varepsilon_v &= \frac{1{,}5\,f_{yd}}{E_s}, &
 k_g &= \frac{48}{16 + D_{max}\,\min\!\bigl(1;\,(60/f_{ck})^2\bigr)} \ge 1{,}2.
 \end{aligned}
 $$
 
 mit \( E_s = 200\,000 \) N/mm², \( D_{max} \) = Grösstkorn (Default 32 mm) und
-der statischen Höhe \( d = \min(h - d'_{inf},\ h - d'_{sup}) \).
+der statischen Höhe \( d = \min(h - d'_{u},\ h - d'_{o}) \).
 
 - \( v_{Rd} \) — Querkraftwiderstand ohne Schubbewehrung [N/mm]
 - \( k_d \) — Dehnungsbeiwert [–]; \( \varepsilon_v \) — Bezugsdehnung [–]
 - \( k_g \) — Grösstkornbeiwert [–] (untere Schranke 1,2)
-- \( d'_{inf}, d'_{sup} \) — Randabstand der Bewehrungsschwerpunkte [mm]
+- \( d'_{u}, d'_{o} \) — Randabstand der Bewehrungsschwerpunkte [mm]
 
 Übersteigt die Hauptquerkraft den Widerstand (\( v_0 > v_{Rd} \)), wird mit dem
 Hebelarm \( z = 0{,}9\,d \) Schubbewehrung bemessen:
 
-$$ \rho_z = \frac{v_0}{z\,f_{sd}\,\cot\theta_v}, \qquad a_{sz} = \rho_z \cdot 10^6, \qquad \eta_v = \frac{v_0}{v_{Rd}}. $$
+$$ \rho_z = \frac{v_0}{z\,f_{yd}\,\cot\theta_v}, \qquad a_{sz} = \rho_z \cdot 10^6, \qquad \eta_v = \frac{v_0}{v_{Rd}}. $$
 
 ### Nachweis des geneigten Kern-Druckfelds
 
@@ -154,7 +155,7 @@ ist überlastet, eine reine Erhöhung der Schubbewehrung genügt nicht.
 
 ## Bezug zur Anwendung
 
-- Eingabefelder (Querkraftverfahren, Geometrie \( h \), Material \( f_{ck}/f_{cd}/f_{sd} \),
+- Eingabefelder (Querkraftverfahren, Geometrie \( h \), Material \( f_{ck}/f_{cd}/f_{yd} \),
   Druckfeldneigung \( \theta_v \)): [Eingaben (Referenz)](../referenz/eingaben.md).
 - Ergebnisgrössen (`a_sz`, `rho_z`, `eta_v`, `eta_kern`, `flag_kernbruch`,
   `eta_total`): [Ausgaben (Referenz)](../referenz/ausgaben.md).

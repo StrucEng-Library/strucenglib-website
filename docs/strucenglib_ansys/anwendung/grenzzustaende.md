@@ -29,8 +29,8 @@ Bewehrung** ermittelt. Es stehen drei Modelle zur Wahl:
 
 Ergänzend kann der **Querkraftnachweis** (vereinfachtes Verfahren) geführt werden;
 siehe [Querkraftnachweis](../theorie/querkraft.md). Ausgabegrössen sind die
-erforderlichen Bewehrungsquerschnitte (`a_sx_inf`, `a_sy_inf`, `a_sx_sup`,
-`a_sy_sup`, `a_sz`) bzw. der Bemessungsstatus; die Einheit ist wählbar
+erforderlichen Bewehrungsquerschnitte (`a_sxu`, `a_syu`, `a_sxo`,
+`a_syo`, `a_sz`) bzw. der Bemessungsstatus; die Einheit ist wählbar
 (cm²/m, mm²/m, mm²/mm).
 
 ## Ermüdung (GZ Typ 4, elastisch)
