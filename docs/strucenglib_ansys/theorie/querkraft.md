@@ -93,10 +93,14 @@ $$ \zeta = \frac{1}{\sin^4\varphi_{0d} + \cos^4\varphi_{0d}} \qquad (\text{SIA 2
 ### Bezugsdehnung \( \varepsilon_v \) (drei Fälle)
 
 !!! note "ε_v-Fälle im Tool"
-    Das Tool nutzt Fall (a)/(b). Fall (a) \( m_{nd}/m_{nRd} \) greift nur bei
-    **orthogonaler** Bewehrung; bei schiefer Bewehrung fällt es auf Fall (b)
-    \( 1{,}5\,f_{yd}/E_s \) zurück. Fall (c) (Normalkraft, \( m_{Dd} \)) ist
-    **nicht umgesetzt**. (i1/i14)
+    Das Tool nutzt Fall (a)/(b). Fall (a) \( m_{nd}/m_{nRd} \) greift seit T1d
+    **auch bei schiefer Bewehrung** (Projektion beider Bewehrungsscharen auf
+    \( \varphi_{0d} \), Seelhofer Gl. 6.40, mit \( \alpha + \psi \)); auf Fall (b)
+    \( 1{,}5\,f_{yd}/E_s \) wird nur noch zurückgefallen, wenn die Zugseite in
+    dieser Richtung keine Biegebewehrung hat (\( m_{nRd} = 0 \)). Fall (c)
+    (Normalkraft, \( m_{Dd} \)) ist **nicht umgesetzt**. **\( \zeta \)** bleibt
+    für schief auf \( \varphi_{0d} \) gebildet (dokumentierte Grenze, siehe
+    *Umsetzungsstand*). (i1 gelöst/i14)
 
 **(a) Endauflager** (Gl. 5.10; SIA 262 Formel 38):
 
@@ -107,9 +111,17 @@ mit dem Moment bzw. Biegewiderstand in Hauptquerkraftrichtung
 $$
 \begin{aligned}
 m_{nd}  &= m_{xd}\cos^2\varphi_{0d} + m_{yd}\sin^2\varphi_{0d} + 2\,m_{xyd}\sin\varphi_{0d}\cos\varphi_{0d}, \\
-m_{nRd} &= m_{xRd}\cos^2\varphi_{0d} + m_{yRd}\sin^2\varphi_{0d}.
+m_{nRd} &= m_{w1}\cos^2(\varphi_{0d}-\alpha) + m_{w2}\cos^2\bigl(\varphi_{0d}-(\alpha+\psi)\bigr).
 \end{aligned}
 $$
+
+\( m_{w1}, m_{w2} \) sind die Biegewiderstände der Bewehrungsscharen 1 (Achse
+\( \alpha \)) bzw. 2 (Achse \( \alpha+\psi \)) der jeweiligen Zugseite. Die
+Biegebemessung dreht je Seite zuerst um \( \alpha \), dann erfolgt die
+\( \psi \)-Transformation; \( m_{nRd} \) summiert die Projektionen **beider**
+Scharen auf \( \varphi_{0d} \) (Seelhofer Gl. 6.34/6.40). Orthogonaler Sonderfall
+(\( \alpha = 0 \), \( \psi = 90^\circ \)):
+\( m_{nRd} = m_{w1}\cos^2\varphi_{0d} + m_{w2}\sin^2\varphi_{0d} \).
 
 **(b) Einzellasten / Zwischenauflager** (Gl. 5.11; SIA 262 Formel 39):
 
@@ -231,8 +243,17 @@ $$ \rho_z = \frac{v_0}{f_{yd}\,d_v\,\cot\theta_v}, \qquad a_{sz} = \rho_z\cdot 1
       (vgl. Befund A-006). (i10)
     - **\( \varepsilon_v \)-Fall (c)** (Normalkraft, \( m_{Dd} \)): **nicht umgesetzt**;
       das Tool nutzt nur Fall (a)/(b). (i14)
-    - **\( m_{nRd} \) (Fall a):** nur für **orthogonale** Bewehrung; bei schiefer
-      Bewehrung fällt das Tool auf Fall (b) (\( 1{,}5\,f_{yd}/E_s \)) zurück. (i1)
+    - **\( m_{nRd} \) (Fall a):** seit T1d **auch für schiefe Bewehrung korrekt**
+      — die Biegebemessung dreht je Seite zuerst um \( \alpha \), dann
+      \( \psi \)-Transformation, und \( m_{nRd} \) projiziert **beide**
+      Bewehrungsscharen auf \( \varphi_{0d} \)
+      (\( m_{w1}\cos^2(\varphi_{0d}-\alpha) + m_{w2}\cos^2(\varphi_{0d}-(\alpha+\psi)) \),
+      Seelhofer Gl. 6.40). Der frühere Fallback (schief → Fall (b)) entfällt.
+      (i1 **gelöst**)
+    - **\( \zeta \)-Richtungsabminderung bei schiefer Bewehrung:** \( \zeta \)
+      wird weiterhin auf \( \varphi_{0d} \) gebildet (dokumentierte Grenze). Die
+      exakte \( \zeta \)-schief-Form (Jäger, IBK-Berichte 305/294) ist nicht
+      verfügbar.
 
     Umgesetzt sind: ζ-Richtungsabminderung in \( k_d \)
     (\( \varphi_0 = \operatorname{atan2}(v_y, v_x) \)); \( \varepsilon_v \)-Fall (a)
