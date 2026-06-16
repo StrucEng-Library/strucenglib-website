@@ -20,11 +20,13 @@ Kern-Druckfelds (\( \eta_{kern} \)) geführt.
   \( \varphi_0 \) transformiert geführt.
 - Nachweisschnitt im Abstand \( d_v/2 \) vom Auflagerrand bzw. von der Einleitstelle
   einer Einzellast; zusätzlich an Bewehrungsabstufungen.
-- Die Druckfeldneigung muss im offenen Intervall \( 0 < \theta_v < \pi/2 \) liegen
-  (sonst Eingabefehler); normativ gilt für die Querkraftbewehrung
-  \( 30^\circ \le \theta_{c3} \le 45^\circ \) — im Tool existiert dieser separate
-  \( \theta_{c3} \) jedoch nicht (\( \theta_{c3} = \theta_v \), siehe
-  *Umsetzungsstand*).
+- Die Druckfeldneigung muss im offenen Intervall \( 0 < \theta_v < \pi/2 \) liegen;
+  dies ist eine **harte Validierung** (Werte ausserhalb erzeugen einen
+  Eingabefehler). Der normative Bereich für die Druckfeldneigung der
+  Querkraftbewehrung \( 30^\circ \le \theta_{c3} \le 45^\circ \) ist dagegen eine
+  **normative Empfehlung**, keine erzwungene Eingabebedingung — das Tool prüft
+  ihn nicht (es kennt keinen separaten \( \theta_{c3} \): \( \theta_{c3} = \theta_v \),
+  siehe *Umsetzungsstand*).
 - Mechanisches Versagen setzt Flags (`flag_kernbruch`), bricht aber nicht ab;
   unsinnige oder unvollständige Eingaben werfen einen Fehler.
 - Ebenes Stahlbeton-Flächentragwerk konstanter Dicke; kleine Verformungen; monotone,
@@ -214,9 +216,9 @@ $$ \rho_z = \frac{v_0}{f_{yd}\,d_v\,\cot\theta_v}, \qquad a_{sz} = \rho_z\cdot 1
 
 ## Fallunterscheidungen
 
-| Verfahren | Schubbewehrung erforderlich, wenn | Hebelarm | \( \eta_v \) |
+| Verfahren | Schubbewehrung erforderlich, wenn | Hebelarm (Tool) | \( \eta_v \) |
 |---|---|---|---|
-| `sia262` | \( v_{0d} > v_{Rd} \) (strikt) | \( d_v \) | \( v_{0d}/v_{Rd} \) |
+| `sia262` | \( v_{0d} > v_{Rd} \) (strikt) | \( z = 0{,}9\,d \), \( d = \min(h-d'_o,\,h-d'_u) \) (statt Sollform \( d_v \)) | \( v_{0d}/v_{Rd} \) |
 | `vereinfacht` | \( \tau_0 \ge \sqrt{f_{ck}}/6 \) **oder** \( h \ge 400 \) mm (und \( v_0 \ne 0 \)) | \( d_v \) | \( \tau_0/\tau_{cd} \) |
 
 | Ergebnis | Bedingung | Konsequenz |

@@ -27,8 +27,9 @@ Bewehrung** ermittelt. Es stehen drei Modelle zur Wahl:
 - **Normalmomentenfliessbedingung** – Auswertung über die Normalmomente.
   Theorie: [Normalmomentenfliessbedingung](../theorie/normalmomente.md).
 
-Ergänzend kann der **Querkraftnachweis** (vereinfachtes Verfahren) geführt werden;
-siehe [Querkraftnachweis](../theorie/querkraft.md). Ausgabegrössen sind die
+Ergänzend kann der **Querkraftnachweis** geführt werden, je nach Modell mit dem
+vereinfachten bzw. dem SIA-262-Verfahren (`sia262`); siehe
+[Querkraftnachweis](../theorie/querkraft.md). Ausgabegrössen sind die
 erforderlichen Bewehrungsquerschnitte (`a_sxu`, `a_syu`, `a_sxo`,
 `a_syo`, `a_sz`) bzw. der Bemessungsstatus; die Einheit ist wählbar
 (cm²/m, mm²/m, mm²/mm).

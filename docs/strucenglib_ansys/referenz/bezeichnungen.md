@@ -183,6 +183,21 @@ Ergebnis-Schlüsseln (`eta_v`, `eta_kern`, `eta_c,u`/`eta_c,o`, `eta_total`) den
 Ausnutzungsgrad. Der Kontext (Formel vs. Ergebnis-Schlüssel) trennt beide
 Bedeutungen eindeutig.
 
+!!! note "Drei Querkraft-Winkel (\(\theta_v\), \(\theta_{c3}\), \(\vartheta\))"
+    Diese drei Winkel sind auseinanderzuhalten:
+
+    - \(\theta_v\) — Neigung des **Kern-Druckfelds** (Seelhofer); im Tool die
+      einzige Druckfeldneigung des Querkraftnachweises (UI-Property, Default 45°).
+    - \(\theta_{c3}\) — Druckfeldneigung der **Querkraftbewehrung** nach SIA 262
+      (Formel 43/45, normativer Bereich 30–45°). Im Tool existiert kein separater
+      \(\theta_{c3}\); es gilt \(\theta_{c3} = \theta_v\) (siehe
+      [Querkraftnachweis](../theorie/querkraft.md), *Umsetzungsstand*).
+    - \(\vartheta\) — SIA-Winkel zwischen **Hauptbewehrung und Hauptrichtung der
+      Querkraft**. Diese Richtungsabhängigkeit wird im Tool über die
+      Richtungsabminderung \(\zeta\) (Gl. 5.9, gebildet aus \(\varphi_{0d}\))
+      erfasst; \(\vartheta\) selbst wird im Querkraftnachweis des Tools **nicht**
+      verwendet.
+
 ## 5. Umstellung der Bezeichnungen (Legacy → Neu)
 
 Frühere Versionen von Werkzeug und Wiki verwendeten `inf`/`sup` für die Lagen,
