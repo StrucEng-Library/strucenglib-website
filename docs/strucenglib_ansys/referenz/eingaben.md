@@ -65,6 +65,30 @@ Modell und Grenzzustand.
     Schar 2). Orthogonale Bewehrung entspricht `alpha = 0` und `psi = 90°` (Schar 1
     parallel x, Schar 2 parallel y).
 
+<figure>
+<svg viewBox="0 0 470 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scharwinkel alpha ist die Richtung der ersten Bewehrungsschar zur lokalen x-Achse; Scharzwischenwinkel psi ist der Winkel zwischen Schar 1 und Schar 2, die zweite Schar liegt bei alpha plus psi.">
+  <defs>
+    <marker id="swa0" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="currentColor"/></marker>
+    <marker id="swa1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#3b82f6"/></marker>
+    <marker id="swa2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#ef4444"/></marker>
+  </defs>
+  <line x1="120" y1="235" x2="120" y2="55" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"/>
+  <text x="107" y="52" fill="currentColor" font-family="system-ui,sans-serif" font-size="14" font-weight="600">y</text>
+  <line x1="120" y1="235" x2="320" y2="235" stroke="currentColor" stroke-width="1.6" marker-end="url(#swa0)"/>
+  <text x="326" y="240" fill="currentColor" font-family="system-ui,sans-serif" font-size="14" font-weight="600">x</text>
+  <line x1="120" y1="235" x2="283" y2="159" stroke="#3b82f6" stroke-width="3.4" marker-end="url(#swa1)"/>
+  <text x="289" y="157" fill="#3b82f6" font-family="system-ui,sans-serif" font-size="15" font-weight="600">Schar 1</text>
+  <line x1="120" y1="235" x2="136" y2="56" stroke="#ef4444" stroke-width="3.4" marker-end="url(#swa2)"/>
+  <text x="96" y="48" fill="#ef4444" font-family="system-ui,sans-serif" font-size="15" font-weight="600">Schar 2</text>
+  <path d="M 160 235 A 40 40 0 0 0 156 218" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="166" y="228" fill="currentColor" font-family="system-ui,sans-serif" font-size="17" font-weight="700">α</text>
+  <path d="M 182 206 A 68 68 0 0 0 126 167" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="149" y="196" fill="currentColor" font-family="system-ui,sans-serif" font-size="17" font-weight="700">ψ</text>
+  <circle cx="120" cy="235" r="3.2" fill="currentColor"/>
+</svg>
+<figcaption>Scharwinkel α = Richtung der 1. Schar zur x-Achse; Scharzwischenwinkel ψ = Winkel zwischen Schar 1 und Schar 2 (die 2. Schar liegt bei α+ψ). Orthogonal: α=0, ψ=90°.</figcaption>
+</figure>
+
 ## Beton
 
 | Feld | Caption (UI) | Typ | Default | Einheit | Bedeutung / Optionen |
