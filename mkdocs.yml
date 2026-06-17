@@ -8,6 +8,8 @@ repo_url: https://github.com/StrucEng-Library-kfmresearch/strucenglib-website
  
 extra_javascript:
   - assets/website/code.js
+  - assets/website/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 extra_css:
   - assets/website/style.css
 
@@ -78,6 +80,8 @@ markdown_extensions:
   - admonition
   - pymdownx.details
   - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
 
 # Website navigation:
 nav:
@@ -97,6 +101,33 @@ nav:
           Python Developer Mode: strucenglib_plugin/developer/python_developer_mode.md
           Changelog: https://github.com/StrucEng-Library-kfmresearch/strucenglib-rhino3d-plugin/blob/master/CHANGELOG.md
           Source Code: https://github.com/StrucEng-Library-kfmresearch/strucenglib-rhino3d-plugin
+  - 'StrucEngLib (Ansys)':
+      - Übersicht: strucenglib_ansys/home.md
+      - Installation:
+          - Voraussetzungen: strucenglib_ansys/installation/voraussetzungen.md
+          - 'Installation (Paket)': strucenglib_ansys/installation/paket.md
+          - 'Installation (Entwickler)': strucenglib_ansys/installation/entwickler.md
+      - Anwendung:
+          - Ablauf: strucenglib_ansys/anwendung/ablauf.md
+          - 'Bereiche & Material': strucenglib_ansys/anwendung/bereiche.md
+          - Grenzzustände: strucenglib_ansys/anwendung/grenzzustaende.md
+          - 'Resultate & Plots': strucenglib_ansys/anwendung/resultate.md
+      - Referenz:
+          - Bezeichnungen: strucenglib_ansys/referenz/bezeichnungen.md
+          - Eingaben: strucenglib_ansys/referenz/eingaben.md
+          - Ausgaben: strucenglib_ansys/referenz/ausgaben.md
+          - Datenfluss: strucenglib_ansys/referenz/datenfluss.md
+      - Theorie:
+          - Übersicht: strucenglib_ansys/theorie/uebersicht.md
+          - 'Einfaches Sandwichmodell': strucenglib_ansys/theorie/sandwich_einfach.md
+          - 'Erweitertes Sandwichmodell': strucenglib_ansys/theorie/sandwich_erweitert.md
+          - Normalmomentenfliessbedingung: strucenglib_ansys/theorie/normalmomente.md
+          - Querkraftnachweis: strucenglib_ansys/theorie/querkraft.md
+          - 'Elastische Spannungen': strucenglib_ansys/theorie/elastische_spannungen.md
+          - Ermüdung: strucenglib_ansys/theorie/ermuedung.md
+          - Literatur: strucenglib_ansys/theorie/literatur.md
+      - Beispiel: strucenglib_ansys/beispiel/plattenbeispiel.md
+      - Entwickler: strucenglib_ansys/entwickler.md
   - 'User Guide':
       - Home: strucenglib_snippets/home.md  
       - Basics:
