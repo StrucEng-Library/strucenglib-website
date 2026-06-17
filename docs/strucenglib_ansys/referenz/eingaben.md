@@ -50,6 +50,22 @@ Modell und Grenzzustand.
 | `d3` | Stabdurchmesser Lage 3 (oben) [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 3 (oben, innen). |
 | `d4` | Stabdurchmesser Lage 4 (oben) [mm] | Float | `20.0` | mm | Stabdurchmesser Lage 4 (oben, aussen). |
 
+!!! note "Stabdurchmesser ist eine Anfangsschätzung — iterativer Bemessungsablauf"
+    Die Stabdurchmesser `d1`–`d4` legen über den Bewehrungsschwerpunkt die **statische
+    Höhe** (Hebelarm) jeder Lage fest und gehen damit direkt ins Ergebnis ein:
+
+    $$ d_{L1} = h - c_u - \tfrac{d_1}{2}, \quad d_{L2} = h - c_u - d_1 - \tfrac{d_2}{2}
+       \quad (\text{Lagen 3/4 oben analog mit } c_o). $$
+
+    Ein **grösserer** Durchmesser rückt den Schwerpunkt nach innen → **kleinere**
+    statische Höhe → **mehr** erforderliche Bewehrung. Das gilt für alle Modelle
+    (Sandwich einfach/erweitert, Normalmomente).
+
+    Zu Beginn der Analyse ist der Durchmesser daher eine **Schätzung**. Nach dem Lauf
+    die gewählte reale Bewehrung (Durchmesser/Abstand) festlegen und prüfen, ob der
+    **angenommene** Durchmesser mit dem **gewählten** übereinstimmt. Bei nennenswerter
+    Abweichung die Analyse mit den aktualisierten Durchmessern **erneut** durchführen.
+
 ## Scharwinkel
 
 | Feld | Caption (UI) | Typ | Default | Einheit | Bedeutung |
